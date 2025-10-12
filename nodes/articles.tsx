@@ -135,4 +135,39 @@ export const createArticles = async ({createPage, graphql}) => {
               });
         }
     }
+
+    const latestStrapiArticle = await graphql(`
+    query {
+        allStrapiArticle(sort: {date: DESC}, limit: 5) {
+            nodes {
+                titre
+                date
+                id
+                auteur
+                couverture {
+                    localFile {
+                        childImageSharp {
+                            gatsbyImageData(
+                                placeholder: NONE
+                                transformOptions: {
+                                    fit: INSIDE
+                                },
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+    `);
+
+    const latestArticles = latestStrapiArticle.data?.allStrapiArticle.nodes.map(data => {
+        return { title: data.titre, auteur: data.auteur, id: data.id, image: data.couverture[0].localFile.childImageSharp.gatsbyImageData}
+    })
+
+    createPage({
+        path: '/',
+        component: resolve(__dirname, '..', 'src/templates/index.tsx'),
+        context: {articles: latestArticles}
+    });
 }
