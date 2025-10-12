@@ -18,7 +18,7 @@ const Page: React.FC<PageProps> = () => {
         </Row>
         <Row>
           <Col sm={5}>
-            <StaticImage src="../../resources/images/expo/expos_2025.jpg" objectFit="contain" className="h-100" placeholder="none"/>
+            <StaticImage src="../../resources/images/expo/bron2026.jpg" objectFit="contain" className="h-100" placeholder="none"/>
           </Col>
           <Col class="my-auto" sm={7}>
             <p>Le club de l'air de bron est heureux de vous annoncer une exposition sur deux jours à l'espace Albert Camus de Bron</p>
@@ -27,7 +27,7 @@ const Page: React.FC<PageProps> = () => {
             Exposition, commerçants, concours (inscription sur place), buvettes
 
             <h3>Horaire</h3>
-            Samedi 23 mars de 10h à 18h et dimanche 24 mars de 10h à 17h
+            Samedi 7 mars de 10h à 18h30 et dimanche 8 mars de 9h à 17h
             <h3>Lieu</h3>
             <a href="geo:50.371633,3.469681">Espace Albert Camus</a>
 
