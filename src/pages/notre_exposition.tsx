@@ -29,14 +29,14 @@ const Page: React.FC<PageProps> = () => {
             <h3>Horaire</h3>
             Samedi 7 mars de 10h à 18h30 et dimanche 8 mars de 9h à 17h
             <h3>Lieu</h3>
-            <a href="geo:50.371633,3.469681">Espace Albert Camus</a>
+            <a href="geo:45.727393,4.9199">Espace Albert Camus</a>
 
-            <MapContainer style={{ height: '400px' }} center={[50.371633,3.469681]} zoom={25} scrollWheelZoom={true}>
+            <MapContainer style={{ height: '400px' }} center={[45.727393,4.9199]} zoom={25} scrollWheelZoom={true}>
               <TileLayer
                 attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
               />
-              <Marker position={[50.371633,3.469681]}>
+              <Marker position={[45.727393,4.9199]}>
               </Marker>
             </MapContainer>
 
