@@ -10,7 +10,7 @@ export const createArticles = async ({createPage, graphql}) => {
             nodes {
                 titre
                 date(formatString: "DD MMMM, YYYY",  locale:"fr")
-                id
+                documentId
                 auteur
                 content {
                     data {
@@ -45,7 +45,7 @@ export const createArticles = async ({createPage, graphql}) => {
 
     allStrapiArticle.data?.allStrapiArticle.nodes.forEach(node => {
         createPage({
-            path: '/article/' + node.id,
+            path: '/article/' + node.documentId,
             component: postTemplate, //`${postTemplate}?__contentFilePath=${node.internal.contentFilePath}`,
             context: node
           });    
@@ -105,7 +105,7 @@ export const createArticles = async ({createPage, graphql}) => {
                     })
                     {
                         nodes {
-                            id
+                            documentId
                             echelle
                             domaine
                             titre
@@ -125,7 +125,7 @@ export const createArticles = async ({createPage, graphql}) => {
                 }`)
 
             const articles = articlesData.data.allStrapiArticle.nodes.map(data => {
-                return { title: data.titre, id: data.id, image: data.couverture[0].localFile.childImageSharp.gatsbyImageData}
+                return { title: data.titre, id: data.documentId, image: data.couverture[0].localFile.childImageSharp.gatsbyImageData}
             })
 
             createPage({
@@ -142,7 +142,7 @@ export const createArticles = async ({createPage, graphql}) => {
             nodes {
                 titre
                 date
-                id
+                documentId
                 auteur
                 couverture {
                     localFile {
@@ -162,7 +162,7 @@ export const createArticles = async ({createPage, graphql}) => {
     `);
 
     const latestArticles = latestStrapiArticle.data?.allStrapiArticle.nodes.map(data => {
-        return { title: data.titre, auteur: data.auteur, id: data.id, image: data.couverture[0].localFile.childImageSharp.gatsbyImageData}
+        return { title: data.titre, auteur: data.auteur, id: data.documentId, image: data.couverture[0].localFile.childImageSharp.gatsbyImageData}
     })
 
     createPage({

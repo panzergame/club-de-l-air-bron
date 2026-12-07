@@ -29,7 +29,7 @@
     "gatsby-plugin-sharp": "^5.13.1",
     "gatsby-remark-images": "^7.13.2",
     "gatsby-source-filesystem": "^5.13.1",
-    "gatsby-source-strapi": "^3.3.3",
+    "gatsby-source-strapi": "^5.0.4",
     "gatsby-transformer-remark": "^6.13.1",
     "gatsby-transformer-sharp": "^5.13.1",
     "leaflet": "^1.9.3",

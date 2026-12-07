@@ -10,7 +10,7 @@ export const createExpositions = async ({createPage, graphql}) => {
             nodes {
                 titre
                 date(formatString: "DD MMMM, YYYY",  locale:"fr")
-                id
+                documentId
                 lieu
                 organisateur
                 content {
@@ -60,7 +60,7 @@ export const createExpositions = async ({createPage, graphql}) => {
 
     allStrapiExposition.data?.allStrapiExposition.nodes.forEach(node => {
         createPage({
-            path: '/exposition/' + node.id,
+            path: '/exposition/' + node.documentId,
             component: postTemplate, //`${postTemplate}?__contentFilePath=${node.internal.contentFilePath}`,
             context: node
           });    
@@ -69,7 +69,7 @@ export const createExpositions = async ({createPage, graphql}) => {
     const expositionSummary = allStrapiExposition.data?.allStrapiExposition.nodes.map(node =>
         {
             return {
-                id: node.id,
+                id: node.documentId,
                 title: node.titre,
                 image: node.couverture[0].localFile.childImageSharp.gatsbyImageData
             }
