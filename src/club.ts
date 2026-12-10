@@ -41,7 +41,7 @@ export const EXPOSITION = {
   activities: "Exposition, commerçants, concours (inscription sur place), buvettes",
   venue: {
     name: "Espace Albert Camus",
-    streetAddress: "1 rue Maryse Bastié",
+    streetAddress: "1 Rue Maryse Bastié",
     postalCode: "69500",
     addressLocality: "Bron",
     latitude: 45.727393,
