@@ -3,6 +3,7 @@ import type { HeadFC, PageProps } from "gatsby"
 import { Link } from "gatsby"
 import {Container, Row, Col } from "react-bootstrap"
 import Layout from "../components/layout"
+import Seo from "../components/seo"
 import { StaticImage } from "gatsby-plugin-image"
 
 const Page: React.FC<PageProps> = () => {
@@ -11,7 +12,7 @@ const Page: React.FC<PageProps> = () => {
       <Container fluid>
         <Row>
           <Col>
-            <h2>À propos</h2>
+            <h1 className="h2">À propos</h1>
             <p>
             Le Club de l'Air, est une association crée à Voiron (Isère) en 1968, et qui est installée à Bron depuis 1972. Il regroupe toutes les personnes s'intéressant à l'aviation au sens large : historiens, photographes, spotters et/ou maquettistes 
             </p>
@@ -19,7 +20,7 @@ const Page: React.FC<PageProps> = () => {
         </Row>
         <Row>
           <Col>
-            <StaticImage src="../../resources/images/club/membre-club.jpg" objectFit="contain" className="h-100" placeholder="none"/>
+            <StaticImage src="../../resources/images/club/membre-club.jpg" alt="Membres du Club de l'air Lyon-Bron" objectFit="contain" className="h-100" placeholder="none"/>
           </Col>
         </Row>
         <Row class="mt-5">
@@ -35,10 +36,10 @@ const Page: React.FC<PageProps> = () => {
         </Row>
         <Row>
           <Col sm={6}>
-            <StaticImage src="../../resources/images/club/club01.jpg" objectFit="contain" className="h-100" placeholder="none"/>
+            <StaticImage src="../../resources/images/club/club01.jpg" alt="Membres du club montant leurs maquettes autour de la grande table du local" objectFit="contain" className="h-100" placeholder="none"/>
           </Col>
           <Col sm={6}>
-            <StaticImage src="../../resources/images/club/club02.jpg" objectFit="contain" className="h-100" placeholder="none"/>
+            <StaticImage src="../../resources/images/club/club02.jpg" alt="L'atelier du club et son poste de peinture à l'aérographe" objectFit="contain" className="h-100" placeholder="none"/>
           </Col>
         </Row>
       </Container>
@@ -48,4 +49,6 @@ const Page: React.FC<PageProps> = () => {
 
 export default Page
 
-export const Head: HeadFC = () => <title>Le Club</title>
+export const Head: HeadFC = ({ location }) => (
+  <Seo title="Le club" description="Le Club de l'air, créé en 1968 et installé à Bron depuis 1972, réunit maquettistes, historiens, photographes et passionnés d'aviation de la région lyonnaise." pathname={location.pathname} />
+)

@@ -1,4 +1,5 @@
 import { resolve } from 'path';
+import { requireSlug } from './articles';
 
 export const createExpositions = async ({createPage, graphql}) => {
     const allStrapiExposition: {
@@ -11,6 +12,7 @@ export const createExpositions = async ({createPage, graphql}) => {
                 titre
                 date(formatString: "DD MMMM, YYYY",  locale:"fr")
                 documentId
+                slug
                 lieu
                 organisateur
                 content {
@@ -46,6 +48,9 @@ export const createExpositions = async ({createPage, graphql}) => {
                                 }
                                 placeholder: NONE
                             )
+                            resize(width: 1200) {
+                                src
+                            }
                         }
                     }
                 }
@@ -54,13 +59,11 @@ export const createExpositions = async ({createPage, graphql}) => {
     }
     `);
 
-    console.log(allStrapiExposition.data);
-
     const postTemplate = resolve(__dirname, '..', 'src/templates/exposition.tsx');
 
     allStrapiExposition.data?.allStrapiExposition.nodes.forEach(node => {
         createPage({
-            path: '/exposition/' + node.documentId,
+            path: `/exposition/${requireSlug('exposition', node)}/`,
             component: postTemplate, //`${postTemplate}?__contentFilePath=${node.internal.contentFilePath}`,
             context: node
           });    
@@ -69,7 +72,7 @@ export const createExpositions = async ({createPage, graphql}) => {
     const expositionSummary = allStrapiExposition.data?.allStrapiExposition.nodes.map(node =>
         {
             return {
-                id: node.documentId,
+                slug: requireSlug('exposition', node),
                 title: node.titre,
                 image: node.couverture[0].localFile.childImageSharp.gatsbyImageData
             }

@@ -1,5 +1,13 @@
 import { resolve } from 'path';
 
+// Pages are addressed by the Strapi slug; an entry without one would get a broken URL.
+export const requireSlug = (type: string, node: { slug?: string, documentId: string, titre: string }) => {
+    if (!node.slug) {
+        throw new Error(`Strapi ${type} "${node.titre}" (${node.documentId}) has no slug`);
+    }
+    return node.slug;
+};
+
 export const createArticles = async ({createPage, graphql}) => {
     const allStrapiArticle: {
         errors?: any;
@@ -10,8 +18,21 @@ export const createArticles = async ({createPage, graphql}) => {
             nodes {
                 titre
                 date(formatString: "DD MMMM, YYYY",  locale:"fr")
+                isoDate: date
                 documentId
+                slug
                 auteur
+                domaine
+                echelle
+                couverture {
+                    localFile {
+                        childImageSharp {
+                            resize(width: 1200) {
+                                src
+                            }
+                        }
+                    }
+                }
                 content {
                     data {
                         childMarkdownRemark {
@@ -45,7 +66,7 @@ export const createArticles = async ({createPage, graphql}) => {
 
     allStrapiArticle.data?.allStrapiArticle.nodes.forEach(node => {
         createPage({
-            path: '/article/' + node.documentId,
+            path: `/article/${requireSlug('article', node)}/`,
             component: postTemplate, //`${postTemplate}?__contentFilePath=${node.internal.contentFilePath}`,
             context: node
           });    
@@ -106,6 +127,7 @@ export const createArticles = async ({createPage, graphql}) => {
                     {
                         nodes {
                             documentId
+                            slug
                             echelle
                             domaine
                             titre
@@ -125,7 +147,7 @@ export const createArticles = async ({createPage, graphql}) => {
                 }`)
 
             const articles = articlesData.data.allStrapiArticle.nodes.map(data => {
-                return { title: data.titre, id: data.documentId, image: data.couverture[0].localFile.childImageSharp.gatsbyImageData}
+                return { title: data.titre, slug: requireSlug('article', data), image: data.couverture[0].localFile.childImageSharp.gatsbyImageData}
             })
 
             createPage({
@@ -143,6 +165,7 @@ export const createArticles = async ({createPage, graphql}) => {
                 titre
                 date
                 documentId
+                slug
                 auteur
                 couverture {
                     localFile {
@@ -162,7 +185,7 @@ export const createArticles = async ({createPage, graphql}) => {
     `);
 
     const latestArticles = latestStrapiArticle.data?.allStrapiArticle.nodes.map(data => {
-        return { title: data.titre, auteur: data.auteur, id: data.documentId, image: data.couverture[0].localFile.childImageSharp.gatsbyImageData}
+        return { title: data.titre, auteur: data.auteur, slug: requireSlug('article', data), image: data.couverture[0].localFile.childImageSharp.gatsbyImageData}
     })
 
     createPage({

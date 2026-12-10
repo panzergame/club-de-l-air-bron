@@ -1,6 +1,7 @@
 import * as React from "react"
 import type { HeadFC, PageProps } from "gatsby"
 import Layout from "../components/layout"
+import Seo from "../components/seo"
 
 const Page: React.FC<PageProps> = () => {
   return (
@@ -15,4 +16,6 @@ const Page: React.FC<PageProps> = () => {
 
 export default Page
 
-export const Head: HeadFC = () => <title>Message envoyé</title>
+export const Head: HeadFC = ({ location }) => (
+  <Seo title="Message envoyé" pathname={location.pathname} noindex />
+)

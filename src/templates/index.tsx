@@ -5,17 +5,18 @@ import { Row } from "react-bootstrap"
 import Layout from "../components/layout"
 import Carousel from 'react-bootstrap/Carousel';
 import { getImage, GatsbyImage, ImageDataLike, StaticImage } from "gatsby-plugin-image"
-import CarouselCard from "../components/carousel_card"
+import Seo, { useSiteMetadata, absoluteUrl } from "../components/seo"
+import { clubJsonLd } from "../club"
+import logo from "../../resources/images/logo-club-fond-bleu.png"
 
 const Page: React.FC<PageProps> = ({ pageContext }) => {
-  console.log(pageContext)
   return (
-    <Layout>
+    <Layout isHome>
       <Carousel data-bs-theme="dark">
         <Carousel.Item>
           <Row className="justify-content-center" style={{height: "50vh"}}>
             <Link to="/notre_exposition" className="h-100">
-              <StaticImage src="../../resources/images/expo/bron2026.jpg" objectFit="contain" className="h-100" placeholder="none"/>
+              <StaticImage src="../../resources/images/expo/bron2026.jpg" alt="Affiche de l'exposition de maquettes de Bron" objectFit="contain" className="h-100" placeholder="none"/>
             </Link>
           </Row>
         </Carousel.Item>
@@ -24,9 +25,9 @@ const Page: React.FC<PageProps> = ({ pageContext }) => {
               const image = getImage(article.image)
               
               return (
-                <Carousel.Item>
+                <Carousel.Item key={article.slug}>
                   <Row className="justify-content-center mx-auto" style={{height: "50vh"}}>
-                    <Link to={`/article/${article.id}`} className="h-100">
+                    <Link to={`/article/${article.slug}/`} className="h-100">
                       {article.title} par {article.auteur}
                       <GatsbyImage image={image} alt={article.title} objectFit="contain" className="h-100" placeholder="none"/>
                     </Link>
@@ -42,4 +43,7 @@ const Page: React.FC<PageProps> = ({ pageContext }) => {
 
 export default Page
 
-export const Head: HeadFC = () => <title>Club de l'air Lyon-Bron</title>
+export const Head: HeadFC = ({ location }) => {
+  const { siteUrl } = useSiteMetadata()
+  return <Seo pathname={location.pathname} jsonLd={clubJsonLd(siteUrl, absoluteUrl(siteUrl, logo))} />
+}

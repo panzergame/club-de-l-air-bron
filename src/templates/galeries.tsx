@@ -3,6 +3,7 @@ import type { HeadFC, PageProps } from "gatsby"
 import { graphql, useStaticQuery, Link } from 'gatsby'
 import Layout from "../components/layout"
 import DomainCard from "../components/domain_card"
+import Seo from "../components/seo"
 import {Row, Col} from "react-bootstrap"
 
 const Page: React.FC<PageProps> = ({ pageContext }) => {
@@ -10,6 +11,7 @@ const Page: React.FC<PageProps> = ({ pageContext }) => {
 
     return (
     <Layout>
+        <h1 className="h2">Galeries</h1>
         <Row xs={1} sm={2} lg={3} className="g-4">
         {
             Object.values(domaines).map((domaine) => (
@@ -27,4 +29,6 @@ const Page: React.FC<PageProps> = ({ pageContext }) => {
 
 export default Page
 
-export const Head: HeadFC = () => <title>Galleries</title>
+export const Head: HeadFC = ({ location }) => (
+  <Seo title="Galeries de maquettes" description="Les maquettes des membres du Club de l'air Lyon-Bron : avions, blindés et voitures, classés par échelle." pathname={location.pathname} />
+)

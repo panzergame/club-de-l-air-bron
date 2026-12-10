@@ -1,13 +1,14 @@
 import * as React from "react"
 import type { HeadFC, PageProps } from "gatsby"
 import Layout from "../components/layout"
+import Seo from "../components/seo"
 import Form from 'react-bootstrap/Form';
 import Button from 'react-bootstrap/Button';
 
 const Page: React.FC<PageProps> = () => {
   return (
     <Layout>
-      <h2>Contact</h2>
+      <h1 className="h2">Contact</h1>
 
       <Form method="post" action="https://formspree.io/f/xjkrjnqj">
         <Form.Group className="mb-3" controlId="formBasicEmail">
@@ -29,4 +30,6 @@ const Page: React.FC<PageProps> = () => {
 
 export default Page
 
-export const Head: HeadFC = () => <title>Contact</title>
+export const Head: HeadFC = ({ location }) => (
+  <Seo title="Contact" description="Contactez le Club de l'air Lyon-Bron, club de maquettisme à Bron : adhésion, exposition, questions." pathname={location.pathname} />
+)

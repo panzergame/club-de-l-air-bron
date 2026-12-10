@@ -2,7 +2,8 @@ import * as React from "react"
 import type { GatsbySSR } from "gatsby"
 
 // The tracker posts to /api/track on the origin it is loaded from, so no data-host-url.
-export const onRenderBody: GatsbySSR["onRenderBody"] = ({ setHeadComponents }) => {
+export const onRenderBody: GatsbySSR["onRenderBody"] = ({ setHeadComponents, setHtmlAttributes }) => {
+  setHtmlAttributes({ lang: "fr" })
   setHeadComponents([
     <script
       key="muon"

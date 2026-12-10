@@ -15,7 +15,8 @@ const config: GatsbyConfig = {
   siteMetadata: {
     title: `Club de l'air Lyon-Bron`,
     description: `Club de maquettisme de la région lyonnaise`,
-    siteUrl: `https://www.club-de-lair-lyon-bron.fr`
+    longDescription: `Club de maquettisme et d'aviation installé à Bron depuis 1972 : maquettes d'avions, de blindés et de voitures, réunions un samedi sur deux et exposition annuelle à Bron.`,
+    siteUrl: `https://clubdelair.fr`
   },
   // More easily incorporate content into your pages through automatic TypeScript type generation and better GraphQL IntelliSense.
   // If you use VSCode you can also use the GraphQL plugin
@@ -62,6 +63,19 @@ const config: GatsbyConfig = {
       resolve: 'gatsby-plugin-react-leaflet',
       options: {
         linkStyles: true // (default: true) Enable/disable loading stylesheets via CDN
+      }
+    },
+    {
+      resolve: 'gatsby-plugin-sitemap',
+      options: {
+        excludes: ['/message_envoye/', '/404/', '/404.html', '/dev-404-page/'],
+      }
+    },
+    {
+      resolve: 'gatsby-plugin-robots-txt',
+      options: {
+        // No disallow: /message_envoye/ carries noindex, which crawlers only see if allowed to fetch it.
+        policy: [{ userAgent: '*', allow: '/' }],
       }
     }
    ]
