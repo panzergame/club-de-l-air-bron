@@ -39,7 +39,7 @@ const _Navbar: React.FC = () => {
                 </NavDropdown.Item>
               </NavDropdown>
               <Nav.Item as="li">
-                <Nav.Link as={Link} to="/galeries">Galeries</Nav.Link>
+                <Nav.Link as={Link} to="/galeries/">Galeries</Nav.Link>
               </Nav.Item>
               <Nav.Item as="li">
                 <Nav.Link as={Link} to="/expositions">Expositions</Nav.Link>

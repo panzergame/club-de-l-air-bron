@@ -73,9 +73,9 @@ export const createArticles = async ({createPage, graphql}) => {
     });
 
     const domainesMeta = [
-        {title: 'Avions', tag: 'avion'},
-        {title: 'Blindé', tag: 'blinde'},
-        {title: 'Voiture', tag: 'voiture'}
+        {title: 'Avions', tag: 'avion', slug: 'avions'},
+        {title: 'Blindé', tag: 'blinde', slug: 'blindes'},
+        {title: 'Voiture', tag: 'voiture', slug: 'voitures'}
     ]
     const domaines = await Promise.all(domainesMeta.map(async domaine =>
         { 
@@ -105,25 +105,26 @@ export const createArticles = async ({createPage, graphql}) => {
               }`);
             const echelles = echellesData.data?.allStrapiArticle.distinct.map(data => ({ title: data, tag: data.replace('/', '_') })) 
             
-            return { title: domaine.title, tag: domaine.tag, echelles: echelles, image: imageData.data.file}
+            return { title: domaine.title, tag: domaine.tag, slug: domaine.slug, echelles: echelles, image: imageData.data.file}
         }
     ))
 
     createPage({
-        path: '/galeries',
+        path: '/galeries/',
         component: resolve(__dirname, '..', 'src/templates/galeries.tsx'),
         context: domaines
       }); 
 
 
     for (const domaine of domaines) {
+        const echelleCards = [];
         for (const echelle of domaine.echelles) {
             const articlesData = await graphql(`
                 query {
                     allStrapiArticle(filter: {
                         echelle: { eq: "${echelle.title}" },
                         domaine: { eq: "${domaine.tag}" }
-                    })
+                    }, sort: {date: DESC})
                     {
                         nodes {
                             documentId
@@ -151,11 +152,20 @@ export const createArticles = async ({createPage, graphql}) => {
             })
 
             createPage({
-                path: `/categorie/${domaine.tag}/${echelle.tag}`,
+                path: `/galeries/${domaine.slug}/${echelle.tag}/`,
                 component: resolve(__dirname, '..', 'src/templates/categorie.tsx'),
                 context: {domaine: domaine, echelle: echelle, articles: articles}
               });
+
+            // No dedicated scale artwork exists: the newest model of the scale stands in for it.
+            echelleCards.push({ title: echelle.title, tag: echelle.tag, image: articles[0]?.image });
         }
+
+        createPage({
+            path: `/galeries/${domaine.slug}/`,
+            component: resolve(__dirname, '..', 'src/templates/domaine.tsx'),
+            context: {domaine: {title: domaine.title, slug: domaine.slug}, echelles: echelleCards}
+        });
     }
 
     const latestStrapiArticle = await graphql(`
