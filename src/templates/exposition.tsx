@@ -2,11 +2,13 @@ import * as React from "react"
 import type { HeadFC, PageProps } from "gatsby"
 import Layout from "../components/layout"
 import Mardown from "../components/mardown"
-import Seo, { excerpt } from "../components/seo"
+import Seo, { useSiteMetadata, excerpt } from "../components/seo"
+import Breadcrumb, { breadcrumbJsonLd } from "../components/breadcrumb"
 
 const Exposition: React.FC<PageProps> = ({ pageContext }) => {
   return (
     <Layout>
+      <Breadcrumb items={pageContext.breadcrumb}/>
 	    <h1 className="h2">{pageContext.titre}</h1>
 	    <p>Organisé le {pageContext.date} à {pageContext.lieu} par {pageContext.organisateur}</p>
       <Mardown content={pageContext.content}/>
@@ -17,6 +19,7 @@ const Exposition: React.FC<PageProps> = ({ pageContext }) => {
 export default Exposition
 
 export const Head: HeadFC = ({ location, pageContext }) => {
+  const { siteUrl } = useSiteMetadata()
   const exposition = pageContext as any
   return (
     <Seo
@@ -28,6 +31,7 @@ export const Head: HeadFC = ({ location, pageContext }) => {
       pathname={location.pathname}
       image={exposition.couverture?.[0]?.localFile?.childImageSharp?.resize?.src}
       type="article"
+      jsonLd={breadcrumbJsonLd(siteUrl, exposition.breadcrumb)}
     />
   )
 }

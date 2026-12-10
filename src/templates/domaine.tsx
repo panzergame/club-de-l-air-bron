@@ -2,14 +2,16 @@ import * as React from "react"
 import type { HeadFC, PageProps } from "gatsby"
 import Layout from "../components/layout"
 import ContentCard from "../components/content_card"
-import Seo from "../components/seo"
+import Seo, { useSiteMetadata } from "../components/seo"
+import Breadcrumb, { breadcrumbJsonLd } from "../components/breadcrumb"
 import {Row, Col} from "react-bootstrap"
 
 const Page: React.FC<PageProps> = ({ pageContext }) => {
-  const { domaine, echelles } = pageContext as any
+  const { domaine, echelles, breadcrumb } = pageContext as any
 
   return (
     <Layout>
+      <Breadcrumb items={breadcrumb}/>
       <h1 className="h2">{domaine.title}</h1>
 
       <Row xs={1} sm={2} lg={3} className="g-4 justify-content-center">
@@ -28,12 +30,14 @@ const Page: React.FC<PageProps> = ({ pageContext }) => {
 export default Page
 
 export const Head: HeadFC = ({ location, pageContext }) => {
-  const { domaine } = pageContext as any
+  const { siteUrl } = useSiteMetadata()
+  const { domaine, breadcrumb } = pageContext as any
   return (
     <Seo
       title={`Galerie ${domaine.title}`}
       description={`${domaine.title} : les maquettes réalisées par les membres du Club de l'air Lyon-Bron, classées par échelle.`}
       pathname={location.pathname}
+      jsonLd={breadcrumbJsonLd(siteUrl, breadcrumb)}
     />
   )
 }

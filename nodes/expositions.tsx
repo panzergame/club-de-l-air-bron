@@ -62,10 +62,14 @@ export const createExpositions = async ({createPage, graphql}) => {
     const postTemplate = resolve(__dirname, '..', 'src/templates/exposition.tsx');
 
     allStrapiExposition.data?.allStrapiExposition.nodes.forEach(node => {
+        const path = `/exposition/${requireSlug('exposition', node)}/`;
         createPage({
-            path: `/exposition/${requireSlug('exposition', node)}/`,
+            path: path,
             component: postTemplate, //`${postTemplate}?__contentFilePath=${node.internal.contentFilePath}`,
-            context: node
+            context: {
+                ...node,
+                breadcrumb: [{title: 'Expositions', url: '/expositions/'}, {title: node.titre, url: path}]
+            }
           });    
     });
 

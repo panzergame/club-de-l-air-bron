@@ -8,6 +8,30 @@ export const requireSlug = (type: string, node: { slug?: string, documentId: str
     return node.slug;
 };
 
+// `tag` is the Strapi value, `slug` the URL segment, `of` the "maquette d'avion" complement.
+export const DOMAINES = [
+    {title: 'Avions', tag: 'avion', slug: 'avions', of: "d'avion"},
+    {title: 'Blindé', tag: 'blinde', slug: 'blindes', of: 'de blindé'},
+    {title: 'Voiture', tag: 'voiture', slug: 'voitures', of: 'de voiture'}
+];
+
+const echelleTag = (echelle: string) => echelle.replace('/', '_');
+
+// Path from the gallery root down to a domain and scale, ending on that page; stops early when
+// an article lacks one of them, so it never points at a gallery page that was not created.
+const galleryTrail = (domaineTag?: string, echelle?: string) => {
+    const trail = [{title: 'Galeries', url: '/galeries/'}];
+    const domaine = DOMAINES.find(d => d.tag === domaineTag);
+    if (!domaine) {
+        return trail;
+    }
+    trail.push({title: domaine.title, url: `/galeries/${domaine.slug}/`});
+    if (echelle) {
+        trail.push({title: echelle, url: `/galeries/${domaine.slug}/${echelleTag(echelle)}/`});
+    }
+    return trail;
+};
+
 export const createArticles = async ({createPage, graphql}) => {
     const allStrapiArticle: {
         errors?: any;
@@ -65,19 +89,19 @@ export const createArticles = async ({createPage, graphql}) => {
     const postTemplate = resolve(__dirname, '..', 'src/templates/article.tsx');
 
     allStrapiArticle.data?.allStrapiArticle.nodes.forEach(node => {
+        const path = `/article/${requireSlug('article', node)}/`;
         createPage({
-            path: `/article/${requireSlug('article', node)}/`,
+            path: path,
             component: postTemplate, //`${postTemplate}?__contentFilePath=${node.internal.contentFilePath}`,
-            context: node
+            context: {
+                ...node,
+                domaineOf: DOMAINES.find(d => d.tag === node.domaine)?.of,
+                breadcrumb: [...galleryTrail(node.domaine, node.echelle), {title: node.titre, url: path}]
+            }
           });    
     });
 
-    const domainesMeta = [
-        {title: 'Avions', tag: 'avion', slug: 'avions'},
-        {title: 'Blindé', tag: 'blinde', slug: 'blindes'},
-        {title: 'Voiture', tag: 'voiture', slug: 'voitures'}
-    ]
-    const domaines = await Promise.all(domainesMeta.map(async domaine =>
+    const domaines = await Promise.all(DOMAINES.map(async domaine =>
         { 
             const imageData = await graphql(`
                     query {
@@ -103,7 +127,7 @@ export const createArticles = async ({createPage, graphql}) => {
                         distinct(field: { echelle: SELECT } )
                     }
               }`);
-            const echelles = echellesData.data?.allStrapiArticle.distinct.map(data => ({ title: data, tag: data.replace('/', '_') })) 
+            const echelles = echellesData.data?.allStrapiArticle.distinct.map(data => ({ title: data, tag: echelleTag(data) })) 
             
             return { title: domaine.title, tag: domaine.tag, slug: domaine.slug, echelles: echelles, image: imageData.data.file}
         }
@@ -154,7 +178,7 @@ export const createArticles = async ({createPage, graphql}) => {
             createPage({
                 path: `/galeries/${domaine.slug}/${echelle.tag}/`,
                 component: resolve(__dirname, '..', 'src/templates/categorie.tsx'),
-                context: {domaine: domaine, echelle: echelle, articles: articles}
+                context: {domaine: domaine, echelle: echelle, articles: articles, breadcrumb: galleryTrail(domaine.tag, echelle.title)}
               });
 
             // No dedicated scale artwork exists: the newest model of the scale stands in for it.
@@ -164,7 +188,7 @@ export const createArticles = async ({createPage, graphql}) => {
         createPage({
             path: `/galeries/${domaine.slug}/`,
             component: resolve(__dirname, '..', 'src/templates/domaine.tsx'),
-            context: {domaine: {title: domaine.title, slug: domaine.slug}, echelles: echelleCards}
+            context: {domaine: {title: domaine.title, slug: domaine.slug}, echelles: echelleCards, breadcrumb: galleryTrail(domaine.tag)}
         });
     }
 
