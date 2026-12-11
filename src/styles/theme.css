@@ -1,0 +1,83 @@
+/* Club colours and type, applied over Bootstrap through its CSS variables. */
+:root {
+  --club-blue: #2a29ff;
+  --club-blue-dark: #1f1ec4;
+  --club-blue-hover: #1c1bb3;
+  --club-blue-tint: #e6e8ff;
+  --club-on-blue-muted: #dfe4ff;
+  --club-text-muted: #5a6475;
+  --club-font-display: "Barlow Condensed", "Barlow", system-ui, sans-serif;
+
+  --bs-primary: var(--club-blue);
+  --bs-primary-rgb: 42, 41, 255;
+  --bs-body-font-family: "Barlow", system-ui, sans-serif;
+  --bs-body-color: #1d2433;
+  --bs-body-bg: #f5f6f8;
+  --bs-secondary-color: var(--club-text-muted);
+  --bs-link-color: var(--club-blue);
+  --bs-link-color-rgb: 42, 41, 255;
+  --bs-link-hover-color: var(--club-blue-hover);
+  --bs-link-hover-color-rgb: 28, 27, 179;
+  --bs-border-radius: 6px;
+}
+
+body {
+  line-height: 1.6;
+}
+
+h1,
+h2,
+.h1,
+.h2 {
+  font-family: var(--club-font-display);
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--club-blue);
+}
+
+h1,
+.h1 {
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+}
+
+h2,
+.h2 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+h3,
+.h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--club-blue);
+  --bs-btn-border-color: var(--club-blue);
+  --bs-btn-hover-bg: var(--club-blue-hover);
+  --bs-btn-hover-border-color: var(--club-blue-hover);
+  --bs-btn-active-bg: var(--club-blue-hover);
+  --bs-btn-active-border-color: var(--club-blue-hover);
+  --bs-btn-disabled-bg: var(--club-blue);
+  --bs-btn-disabled-border-color: var(--club-blue);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--club-blue);
+  --bs-btn-border-color: var(--club-blue);
+  --bs-btn-hover-bg: var(--club-blue);
+  --bs-btn-hover-border-color: var(--club-blue);
+  --bs-btn-active-bg: var(--club-blue-hover);
+  --bs-btn-active-border-color: var(--club-blue-hover);
+}
+
+.btn {
+  --bs-btn-font-weight: 600;
+  --bs-btn-padding-x: 1.5rem;
+  --bs-btn-padding-y: 0.75rem;
+}
+
+.text-measure {
+  max-width: 70ch;
+}

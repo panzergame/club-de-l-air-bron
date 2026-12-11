@@ -63,6 +63,32 @@ const formatHour = (iso: string) => {
 const formatDay = (iso: string) =>
   new Date(iso).toLocaleDateString("fr-FR", { ...PARIS, weekday: "long", day: "numeric", month: "long" })
 
+export const expositionEnd = () => new Date(EXPOSITION.days[EXPOSITION.days.length - 1].end)
+
+// Pages show the show only until it ends: past that, the data is last year's until someone updates it.
+export const isExpositionUpcoming = (now: Date) => now < expositionEnd()
+
+// e.g. "Expo Bron 2026"
+export const expositionTitle = () =>
+  `Expo ${EXPOSITION.venue.addressLocality} ${new Date(EXPOSITION.days[0].start).toLocaleDateString("fr-FR", { ...PARIS, year: "numeric" })}`
+
+const dayParts = (iso: string) => ({
+  day: new Date(iso).toLocaleDateString("fr-FR", { ...PARIS, day: "numeric" }),
+  month: new Date(iso).toLocaleDateString("fr-FR", { ...PARIS, month: "long" }),
+})
+
+// e.g. "7–8 mars", or "28 février – 1 mars" across months
+export const expositionDates = () => {
+  const first = dayParts(EXPOSITION.days[0].start)
+  const last = dayParts(EXPOSITION.days[EXPOSITION.days.length - 1].start)
+  if (first.day === last.day && first.month === last.month) {
+    return `${first.day} ${first.month}`
+  }
+  return first.month === last.month
+    ? `${first.day}–${last.day} ${first.month}`
+    : `${first.day} ${first.month} – ${last.day} ${last.month}`
+}
+
 // e.g. "Samedi 7 mars de 10h à 18h30 et dimanche 8 mars de 9h à 17h"
 export const expositionSchedule = () => {
   const text = EXPOSITION.days.map((d) => `${formatDay(d.start)} de ${formatHour(d.start)} à ${formatHour(d.end)}`).join(" et ")

@@ -1,13 +1,13 @@
 import * as React from "react"
 import type { HeadFC, PageProps } from "gatsby"
-import Layout from "../components/layout"
+import PageContainer from "../components/page_container"
 import ContentCard from "../components/content_card"
 import Seo from "../components/seo"
 import {Row, Col} from "react-bootstrap"
 
 const Page: React.FC<PageProps> = ({ pageContext }) => {
   return (
-    <Layout>
+    <PageContainer>
       <h1 className="h2">Expositions</h1>
       <Row xs={1} sm={2} lg={3} className="g-4">
         {
@@ -18,7 +18,7 @@ const Page: React.FC<PageProps> = ({ pageContext }) => {
           ))
         }
       </Row>
-    </Layout>
+    </PageContainer>
   )
 }
 

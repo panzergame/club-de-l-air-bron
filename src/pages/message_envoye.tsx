@@ -1,16 +1,16 @@
 import * as React from "react"
 import type { HeadFC, PageProps } from "gatsby"
-import Layout from "../components/layout"
+import PageContainer from "../components/page_container"
 import Seo from "../components/seo"
 
 const Page: React.FC<PageProps> = () => {
   return (
-    <Layout>
+    <PageContainer>
       <div className="text-center">
         <h3>Merci !</h3>
         <p>Votre message a bien été envoyé.</p>
       </div>
-    </Layout>
+    </PageContainer>
   )
 }
 

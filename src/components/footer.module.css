@@ -1,0 +1,57 @@
+.footer {
+  background: var(--club-blue-dark);
+  color: var(--club-on-blue-muted);
+}
+
+.columns {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 32px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.5;
+}
+
+.logo {
+  height: 56px;
+  width: auto;
+  margin-bottom: 4px;
+}
+
+/* Section labels, not page headings: the global h2 style would make them display-size. */
+.heading {
+  margin: 0 0 4px;
+  font-family: var(--bs-body-font-family);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.link {
+  color: var(--club-on-blue-muted);
+  text-decoration: none;
+}
+
+.link:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.copyright {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 24px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 14px;
+}

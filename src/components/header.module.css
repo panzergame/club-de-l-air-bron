@@ -1,0 +1,221 @@
+.header {
+  position: relative;
+  z-index: 1030;
+  background: var(--club-blue);
+  color: #fff;
+}
+
+/* Above the backdrop, which covers the whole viewport while the menu is open. */
+.barRow {
+  position: relative;
+  z-index: 2;
+  background: var(--club-blue);
+}
+
+.bar {
+  max-width: 1200px;
+  min-height: 76px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: #fff;
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: #fff;
+}
+
+.logo {
+  height: 48px;
+  width: auto;
+  flex: none;
+}
+
+.name {
+  font-family: var(--club-font-display);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.navLink {
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+
+.navLink:hover {
+  color: #fff;
+  border-bottom-color: rgba(255, 255, 255, 0.5);
+}
+
+.active,
+.active:hover {
+  border-bottom-color: #fff;
+}
+
+.expo {
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.expo:hover,
+.expoActive {
+  background: #fff;
+  color: var(--club-blue);
+}
+
+.burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 8px;
+  color: #fff;
+}
+
+.panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  z-index: 2;
+  padding: 12px 16px 16px;
+  background: var(--club-blue-dark);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.panelLink {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  text-decoration: none;
+}
+
+.panelLink:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.panelLink.active {
+  background: rgba(255, 255, 255, 0.22);
+  font-weight: 700;
+}
+
+.panelExpo {
+  grid-column: 1 / -1;
+  padding: 14px 18px;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--club-blue);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: rgba(10, 10, 60, 0.5);
+}
+
+/* The full link row needs about 1100px; below that, links go behind the burger. */
+@media (max-width: 1199.98px) {
+  .nav {
+    display: none;
+  }
+
+  .burger {
+    display: flex;
+  }
+
+  .bar {
+    min-height: 56px;
+    padding: 0 16px;
+  }
+
+  .logo {
+    height: 36px;
+  }
+
+  .name {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    font-size: 19px;
+  }
+
+  .nameCity {
+    margin-top: 2px;
+    font-family: var(--bs-body-font-family);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+  }
+}
+
+/* Phones held sideways: little height, so the panel goes wider instead of taller. */
+@media (max-width: 1199.98px) and (orientation: landscape) and (max-height: 500px) {
+  .bar {
+    min-height: 48px;
+  }
+
+  .logo {
+    height: 30px;
+  }
+
+  .name {
+    display: block;
+  }
+
+  .nameCity {
+    margin: 0;
+    font-family: var(--club-font-display);
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: 0.04em;
+  }
+
+  .panel {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

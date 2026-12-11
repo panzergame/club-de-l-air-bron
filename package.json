@@ -19,6 +19,8 @@
     "@browniebroke/gatsby-image-gallery": "^8.2.0",
     "@emotion/react": "^11.13.3",
     "@emotion/styled": "^11.13.0",
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
     "@mdx-js/react": "^2.3.0",
     "bootstrap": "^5.3.3",
     "gatsby": "^5.13.7",

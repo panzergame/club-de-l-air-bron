@@ -1,6 +1,6 @@
 import * as React from "react"
 import type { HeadFC, PageProps } from "gatsby"
-import Layout from "../components/layout"
+import PageContainer from "../components/page_container"
 import { MapContainer, TileLayer, Marker } from 'react-leaflet'
 import Seo from "../components/seo"
 import { MEETING_PLACE } from "../club"
@@ -9,7 +9,7 @@ const PLACE: [number, number] = [MEETING_PLACE.latitude, MEETING_PLACE.longitude
 
 const Page: React.FC<PageProps> = () => {
   return (
-    <Layout>
+    <PageContainer>
       <h1 className="h2">Réunions</h1>
       <p>Le club se retrouve régulièrement un samedi sur deux au <a href={`geo:${PLACE.join(",")}`}>{MEETING_PLACE.streetAddress} {MEETING_PLACE.postalCode} {MEETING_PLACE.addressLocality}</a></p>
       <iframe className="w-100 mt-5" height="800" frameborder="0" scrolling="no"
@@ -22,7 +22,7 @@ const Page: React.FC<PageProps> = () => {
         <Marker position={PLACE}>
         </Marker>
       </MapContainer>
-    </Layout>
+    </PageContainer>
   )
 }
 

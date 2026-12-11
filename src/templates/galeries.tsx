@@ -1,7 +1,7 @@
 import * as React from "react"
 import type { HeadFC, PageProps } from "gatsby"
 import { graphql, useStaticQuery, Link } from 'gatsby'
-import Layout from "../components/layout"
+import PageContainer from "../components/page_container"
 import DomainCard from "../components/domain_card"
 import Seo from "../components/seo"
 import {Row, Col} from "react-bootstrap"
@@ -10,7 +10,7 @@ const Page: React.FC<PageProps> = ({ pageContext }) => {
     const domaines = pageContext;
 
     return (
-    <Layout>
+    <PageContainer>
         <h1 className="h2">Galeries</h1>
         <Row xs={1} sm={2} lg={3} className="g-4">
         {
@@ -21,7 +21,7 @@ const Page: React.FC<PageProps> = ({ pageContext }) => {
             ))
         }
         </Row>
-	</Layout>
+	</PageContainer>
   )
 }
 

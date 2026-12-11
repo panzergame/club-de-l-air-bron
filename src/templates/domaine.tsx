@@ -1,6 +1,6 @@
 import * as React from "react"
 import type { HeadFC, PageProps } from "gatsby"
-import Layout from "../components/layout"
+import PageContainer from "../components/page_container"
 import ContentCard from "../components/content_card"
 import Seo, { useSiteMetadata } from "../components/seo"
 import Breadcrumb, { breadcrumbJsonLd } from "../components/breadcrumb"
@@ -10,7 +10,7 @@ const Page: React.FC<PageProps> = ({ pageContext }) => {
   const { domaine, echelles, breadcrumb } = pageContext as any
 
   return (
-    <Layout>
+    <PageContainer>
       <Breadcrumb items={breadcrumb}/>
       <h1 className="h2">{domaine.title}</h1>
 
@@ -23,7 +23,7 @@ const Page: React.FC<PageProps> = ({ pageContext }) => {
           ))
         }
       </Row>
-    </Layout>
+    </PageContainer>
   )
 }
 

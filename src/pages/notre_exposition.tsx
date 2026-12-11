@@ -1,6 +1,6 @@
 import * as React from "react"
 import type { HeadFC, PageProps } from "gatsby"
-import Layout from "../components/layout"
+import PageContainer from "../components/page_container"
 import { MapContainer, TileLayer, Marker } from 'react-leaflet'
 import {Container, Row, Col } from "react-bootstrap"
 import { StaticImage } from "gatsby-plugin-image"
@@ -12,7 +12,7 @@ const VENUE: [number, number] = [EXPOSITION.venue.latitude, EXPOSITION.venue.lon
 
 const Page: React.FC<PageProps> = () => {
   return (
-    <Layout>
+    <PageContainer>
       <h1 className="h2">L'exposition de Bron</h1>
 
       <Container>
@@ -52,7 +52,7 @@ const Page: React.FC<PageProps> = () => {
       </Container>
 
 
-    </Layout>
+    </PageContainer>
   )
 }
 

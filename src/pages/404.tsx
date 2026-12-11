@@ -26,7 +26,7 @@ const codeStyles = {
 
 const NotFoundPage: React.FC<PageProps> = () => {
   return (
-    <main style={pageStyles}>
+    <div style={pageStyles}>
       <h1 style={headingStyles}>Page not found</h1>
       <p style={paragraphStyles}>
         Sorry 😔, we couldn’t find what you were looking for.
@@ -41,7 +41,7 @@ const NotFoundPage: React.FC<PageProps> = () => {
         <br />
         <Link to="/">Go home</Link>.
       </p>
-    </main>
+    </div>
   )
 }
 

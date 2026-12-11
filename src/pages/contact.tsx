@@ -1,13 +1,13 @@
 import * as React from "react"
 import type { HeadFC, PageProps } from "gatsby"
-import Layout from "../components/layout"
+import PageContainer from "../components/page_container"
 import Seo from "../components/seo"
 import Form from 'react-bootstrap/Form';
 import Button from 'react-bootstrap/Button';
 
 const Page: React.FC<PageProps> = () => {
   return (
-    <Layout>
+    <PageContainer>
       <h1 className="h2">Contact</h1>
 
       <Form method="post" action="https://formspree.io/f/xjkrjnqj">
@@ -24,7 +24,7 @@ const Page: React.FC<PageProps> = () => {
           Envoyer
         </Button>
       </Form>
-    </Layout>
+    </PageContainer>
   )
 }
 

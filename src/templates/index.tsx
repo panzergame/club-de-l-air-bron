@@ -2,7 +2,7 @@ import * as React from "react"
 import type { HeadFC, PageProps } from "gatsby"
 import { Link } from "gatsby"
 import { Row } from "react-bootstrap"
-import Layout from "../components/layout"
+import PageContainer from "../components/page_container"
 import Carousel from 'react-bootstrap/Carousel';
 import { getImage, GatsbyImage, ImageDataLike, StaticImage } from "gatsby-plugin-image"
 import Seo, { useSiteMetadata, absoluteUrl } from "../components/seo"
@@ -11,7 +11,9 @@ import logo from "../../resources/images/logo-club-fond-bleu.png"
 
 const Page: React.FC<PageProps> = ({ pageContext }) => {
   return (
-    <Layout isHome>
+    <PageContainer>
+      {/* Placeholder until the hero carries the page title. */}
+      <h1 className="visually-hidden">Club de l'air Lyon-Bron – club de maquettisme à Bron</h1>
       <Carousel data-bs-theme="dark">
         <Carousel.Item>
           <Row className="justify-content-center" style={{height: "50vh"}}>
@@ -37,7 +39,7 @@ const Page: React.FC<PageProps> = ({ pageContext }) => {
             })
           }
       </Carousel>
-    </Layout>
+    </PageContainer>
   )
 }
 

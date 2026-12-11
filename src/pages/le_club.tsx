@@ -2,13 +2,13 @@ import * as React from "react"
 import type { HeadFC, PageProps } from "gatsby"
 import { Link } from "gatsby"
 import {Container, Row, Col } from "react-bootstrap"
-import Layout from "../components/layout"
+import PageContainer from "../components/page_container"
 import Seo from "../components/seo"
 import { StaticImage } from "gatsby-plugin-image"
 
 const Page: React.FC<PageProps> = () => {
   return (
-    <Layout>
+    <PageContainer>
       <Container fluid>
         <Row>
           <Col>
@@ -43,7 +43,7 @@ const Page: React.FC<PageProps> = () => {
           </Col>
         </Row>
       </Container>
-    </Layout>
+    </PageContainer>
   )
 }
 

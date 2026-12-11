@@ -1,55 +1,20 @@
-import * as React from 'react';
-import {Container, Row, Col} from "react-bootstrap"
-import Navbar from "../components/navbar"
-import { StaticImage } from "gatsby-plugin-image"
-import { Link, useStaticQuery, graphql } from 'gatsby'
-import { header, footer } from './layout.module.css'
-import { SocialIcon } from 'react-social-icons'
-import { FACEBOOK_URL } from '../club'
+import * as React from "react"
+import Header from "./header"
+import Footer from "./footer"
 
-type LayoutProps = {
-  // Only the home page uses the site title as its <h1>; other pages give their own.
-  isHome?: boolean
-}
+// Mounted once around every page by wrapPageElement, so the header keeps its state between pages.
+// Pages set their own width: full-bleed sections, or PageContainer for the usual column.
+const Layout: React.FC<React.PropsWithChildren<{ pathname: string }>> = ({ pathname, children }) => (
+  <div className="d-flex flex-column min-vh-100">
+    <a href="#contenu" className="visually-hidden-focusable position-absolute top-0 start-0 m-2 p-2 bg-white z-3">
+      Aller au contenu
+    </a>
+    <Header pathname={pathname} />
+    <main id="contenu" tabIndex={-1} className="flex-grow-1">
+      {children}
+    </main>
+    <Footer />
+  </div>
+)
 
-const Layout: React.FC = (props: PropsWithChildren<LayoutProps>) => {
-	const data = useStaticQuery(graphql`
-    query {
-      site {
-        siteMetadata {
-          title
-          description
-        }
-      }
-    }
-  `)
-
-  return (
-		<Container fluid className="d-flex flex-column min-vh-100">
-			<Row className={`d-flex ${header}`}>
-				<Col xs={3} className="d-flex h-100 px-0 my-auto justify-content-center" md={{ span: 2, offset: 2}}>
-					<Link to="/">
-						<StaticImage src="../../resources/images/logo-club-clair.png" alt="Logo du Club de l'air Lyon-Bron" objectFit="contain" placeholder="none"/>
-					</Link>
-				</Col>
-				<Col xs={7} className="d-flex flex-column my-auto" md={7}>
-					{props.isHome
-						? <h1>{data.site.siteMetadata.title}</h1>
-						: <p className="h1">{data.site.siteMetadata.title}</p>}
-					<p className="h6">{data.site.siteMetadata.description}</p>
-				</Col>
-				<Col xs={2} md={12} className="d-flex flex-column px-0 my-auto">
-					<Navbar className="mx-auto"/>
-				</Col>
-			</Row>
-			<Container className="flex-grow-1 bg-light">
-				<div className="my-3">{ props.children }</div>
-			</Container>
-			<Row className={`page-footer d-flex p-3 ${footer}`}>
-				<SocialIcon url={FACEBOOK_URL} />
-			</Row>
-		</Container>
-  )
-}
-
-export default Layout;
+export default Layout

@@ -1,1 +1,10 @@
 import 'bootstrap/dist/css/bootstrap.min.css'
+import '@fontsource/barlow/400.css'
+import '@fontsource/barlow/500.css'
+import '@fontsource/barlow/600.css'
+import '@fontsource/barlow/700.css'
+import '@fontsource/barlow-condensed/600.css'
+import '@fontsource/barlow-condensed/700.css'
+import './src/styles/theme.css'
+
+export { wrapPageElement } from './src/wrap_page_element'

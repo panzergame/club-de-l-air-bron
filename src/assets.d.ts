@@ -7,3 +7,7 @@ declare module "*.png" {
   const url: string
   export default url
 }
+declare module "*.module.css" {
+  const classes: { readonly [className: string]: string }
+  export = classes
+}
