@@ -78,8 +78,13 @@ h3,
   --bs-btn-padding-y: 0.75rem;
 }
 
-.text-measure {
-  max-width: 70ch;
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--club-blue);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 /* The page background is grey, so fields keep a white fill to read as editable. */

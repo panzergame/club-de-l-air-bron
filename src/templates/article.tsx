@@ -1,17 +1,18 @@
 import * as React from "react"
-import { graphql, Link } from "gatsby"
+import { graphql } from "gatsby"
 import type { HeadFC, PageProps } from "gatsby"
 import { GatsbyImage, getImage, ImageDataLike } from "gatsby-plugin-image"
 import PageContainer from "../components/page_container"
 import Mardown from "../components/mardown"
-import ContentCard, { CardGrid } from "../components/content_card"
+import { ArticleCard, ArticleSummary, CardGrid } from "../components/content_card"
+import SectionHeading from "../components/section_heading"
 import Seo, { useSiteMetadata, absoluteUrl, excerpt } from "../components/seo"
 import Breadcrumb, { breadcrumbJsonLd, Crumb } from "../components/breadcrumb"
 import * as styles from "./article.module.css"
 
 type ArticleData = {
   cover: { couverture: { localFile: ImageDataLike }[] } | null
-  related: { nodes: { slug: string; titre: string; auteur?: string; couverture: { localFile: ImageDataLike }[] }[] }
+  related: { nodes: ArticleSummary[] }
 }
 
 const Page: React.FC<PageProps<ArticleData, any>> = ({ data, pageContext }) => {
@@ -40,20 +41,13 @@ const Page: React.FC<PageProps<ArticleData, any>> = ({ data, pageContext }) => {
 
       {data.related.nodes.length > 0 && (
         <section className={styles.related}>
-          <div className={styles.relatedHeading}>
-            <h2 className="m-0">Dans la même galerie</h2>
-            {galleryCrumb && <Link to={galleryCrumb.url} className="fw-semibold text-decoration-none">Voir toute la galerie →</Link>}
-          </div>
+          <SectionHeading
+            title="Dans la même galerie"
+            link={galleryCrumb && { to: galleryCrumb.url, label: "Voir toute la galerie" }}
+          />
           <CardGrid twoOnPhones>
             {data.related.nodes.map((article) => (
-              <ContentCard
-                key={article.slug}
-                title={article.titre}
-                subtitle={article.auteur ? `Par ${article.auteur}` : undefined}
-                url={`/article/${article.slug}/`}
-                image={article.couverture[0]?.localFile}
-                ratio="1 / 1"
-              />
+              <ArticleCard key={article.slug} article={article} ratio="1 / 1" />
             ))}
           </CardGrid>
         </section>
@@ -70,7 +64,7 @@ export const query = graphql`
       couverture {
         localFile {
           childImageSharp {
-            gatsbyImageData(width: 1200, placeholder: BLURRED)
+            gatsbyImageData(width: 640, placeholder: BLURRED)
           }
         }
       }

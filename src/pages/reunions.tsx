@@ -6,12 +6,12 @@ import PageTitle from "../components/page_title"
 import InfoCard from "../components/info_card"
 import PlaceMap from "../components/place_map"
 import Seo from "../components/seo"
-import { MEETING_PLACE } from "../club"
+import { MEETING_PLACE, formatAddress } from "../club"
 
 const CALENDAR_URL =
   "https://calendar.google.com/calendar/embed?hl=fr&height=600&wkst=2&ctz=Europe%2FParis&showPrint=0&mode=WEEK&showTz=0&showTitle=0&src=MTM3OWE4YTYyMDQ0ZmM4MDRiMzM2YjEyYzlhN2ZiZDhhY2E5Y2Y3MWY4N2RjNjNlZGRhZTA2MDkyZGVhNzVlNEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t&src=ZnIuZnJlbmNoI2hvbGlkYXlAZ3JvdXAudi5jYWxlbmRhci5nb29nbGUuY29t&color=%23b39ddb&color=%23009688"
 
-const address = `${MEETING_PLACE.streetAddress}, ${MEETING_PLACE.postalCode} ${MEETING_PLACE.addressLocality}`
+const address = formatAddress(MEETING_PLACE)
 
 const Page: React.FC<PageProps> = () => (
   <PageContainer>
@@ -42,7 +42,7 @@ export default Page
 export const Head: HeadFC = ({ location }) => (
   <Seo
     title="Réunions du club à Bron"
-    description={`Le Club de l'air Lyon-Bron se réunit un samedi sur deux au ${MEETING_PLACE.streetAddress}, ${MEETING_PLACE.postalCode} ${MEETING_PLACE.addressLocality} : calendrier et plan d'accès.`}
+    description={`Le Club de l'air Lyon-Bron se réunit un samedi sur deux au ${address} : calendrier et plan d'accès.`}
     pathname={location.pathname}
   />
 )

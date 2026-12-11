@@ -9,7 +9,7 @@ type PageTitleProps = {
 
 const PageTitle: React.FC<PageTitleProps> = ({ eyebrow, title, lead }) => (
   <div className={styles.block}>
-    {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
+    {eyebrow && <p className="eyebrow">{eyebrow}</p>}
     <h1 className="m-0">{title}</h1>
     {lead && <p className={styles.lead}>{lead}</p>}
   </div>

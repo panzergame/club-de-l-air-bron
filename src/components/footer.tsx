@@ -1,7 +1,7 @@
 import * as React from "react"
 import { Link } from "gatsby"
 import { StaticImage } from "gatsby-plugin-image"
-import { FACEBOOK_URL, MEETING_PLACE } from "../club"
+import { FACEBOOK_URL, MEETING_PLACE, formatAddress } from "../club"
 import * as styles from "./footer.module.css"
 
 const Footer: React.FC = () => (
@@ -22,7 +22,7 @@ const Footer: React.FC = () => (
         <h2 className={styles.heading}>Réunions</h2>
         <span>Un samedi sur deux</span>
         <span>
-          {MEETING_PLACE.streetAddress}, {MEETING_PLACE.postalCode} {MEETING_PLACE.addressLocality}
+          {formatAddress(MEETING_PLACE)}
         </span>
       </div>
       <div className={styles.column}>

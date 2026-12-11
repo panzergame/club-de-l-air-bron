@@ -11,6 +11,28 @@ export const MEETING_PLACE = {
   longitude: 4.9148733,
 }
 
+type Place = {
+  streetAddress: string
+  postalCode: string
+  addressLocality: string
+  latitude: number
+  longitude: number
+}
+
+// e.g. "18 rue de la Pagère, 69500 Bron"
+export const formatAddress = (place: Place) => `${place.streetAddress}, ${place.postalCode} ${place.addressLocality}`
+
+const placeJsonLd = (place: Place) => ({
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: place.streetAddress,
+    postalCode: place.postalCode,
+    addressLocality: place.addressLocality,
+    addressCountry: "FR",
+  },
+  geo: { "@type": "GeoCoordinates", latitude: place.latitude, longitude: place.longitude },
+})
+
 export const clubJsonLd = (siteUrl: string, logoUrl: string) => ({
   "@type": "SportsClub",
   "@id": `${siteUrl}/#club`,
@@ -20,14 +42,7 @@ export const clubJsonLd = (siteUrl: string, logoUrl: string) => ({
   description: "Club de maquettisme et d'aviation de la région lyonnaise, créé en 1968 et installé à Bron depuis 1972.",
   foundingDate: "1968",
   email: "contact@clubdelair.fr",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: MEETING_PLACE.streetAddress,
-    postalCode: MEETING_PLACE.postalCode,
-    addressLocality: MEETING_PLACE.addressLocality,
-    addressCountry: "FR",
-  },
-  geo: { "@type": "GeoCoordinates", latitude: MEETING_PLACE.latitude, longitude: MEETING_PLACE.longitude },
+  ...placeJsonLd(MEETING_PLACE),
   sameAs: [FACEBOOK_URL],
 })
 
@@ -63,7 +78,7 @@ const formatHour = (iso: string) => {
 const formatDay = (iso: string) =>
   new Date(iso).toLocaleDateString("fr-FR", { ...PARIS, weekday: "long", day: "numeric", month: "long" })
 
-export const expositionEnd = () => new Date(EXPOSITION.days[EXPOSITION.days.length - 1].end)
+const expositionEnd = () => new Date(EXPOSITION.days[EXPOSITION.days.length - 1].end)
 
 // Pages show the show only until it ends: past that, the data is last year's until someone updates it.
 export const isExpositionUpcoming = (now: Date) => now < expositionEnd()
@@ -111,14 +126,7 @@ export const expositionJsonLd = (siteUrl: string, imageUrl: string) => ({
   location: {
     "@type": "Place",
     name: EXPOSITION.venue.name,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: EXPOSITION.venue.streetAddress,
-      postalCode: EXPOSITION.venue.postalCode,
-      addressLocality: EXPOSITION.venue.addressLocality,
-      addressCountry: "FR",
-    },
-    geo: { "@type": "GeoCoordinates", latitude: EXPOSITION.venue.latitude, longitude: EXPOSITION.venue.longitude },
+    ...placeJsonLd(EXPOSITION.venue),
   },
   offers: EXPOSITION.prices.map((p) => ({
     "@type": "Offer",

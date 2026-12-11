@@ -8,10 +8,15 @@
 @media (max-width: 575.98px) {
   .twoOnPhones {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .twoOnPhones,
+  .three {
     gap: 12px;
   }
 
-  .twoOnPhones .title {
+  .twoOnPhones .title,
+  .three .title {
     font-size: 1rem;
   }
 
@@ -19,7 +24,8 @@
     font-size: 0.8125rem;
   }
 
-  .twoOnPhones .body {
+  .twoOnPhones .body,
+  .three .body {
     padding: 10px 12px 12px;
   }
 }
@@ -82,18 +88,6 @@
 }
 
 @media (max-width: 575.98px) {
-  .three {
-    gap: 12px;
-  }
-
-  .three .title {
-    font-size: 1rem;
-  }
-
-  .three .body {
-    padding: 10px 12px 12px;
-  }
-
   .scrollOnPhones {
     grid-template-columns: none;
     grid-auto-flow: column;

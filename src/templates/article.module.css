@@ -44,15 +44,6 @@
   border-top: 1px solid #dde1e8;
 }
 
-.relatedHeading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 24px;
-}
-
-.relatedHeading h2 {
+.related h2 {
   font-size: 2rem;
 }

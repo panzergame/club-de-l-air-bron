@@ -7,7 +7,7 @@ import PageContainer from "../components/page_container"
 import PageTitle from "../components/page_title"
 import InfoCard from "../components/info_card"
 import Seo from "../components/seo"
-import { FACEBOOK_URL, MEETING_PLACE } from "../club"
+import { FACEBOOK_URL, MEETING_PLACE, formatAddress } from "../club"
 
 const Page: React.FC<PageProps> = () => (
   <PageContainer>
@@ -32,7 +32,7 @@ const Page: React.FC<PageProps> = () => (
       </Col>
       <Col lg={5}>
         <InfoCard title="Nous rencontrer">
-          <p>Le club se réunit un samedi sur deux au {MEETING_PLACE.streetAddress}, {MEETING_PLACE.postalCode} {MEETING_PLACE.addressLocality}.</p>
+          <p>Le club se réunit un samedi sur deux au {formatAddress(MEETING_PLACE)}.</p>
           <p>Retrouvez aussi les nouvelles du club sur <a href={FACEBOOK_URL}>Facebook</a>.</p>
         </InfoCard>
       </Col>

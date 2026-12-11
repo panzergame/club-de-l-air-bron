@@ -83,15 +83,18 @@ export const createArticles = async ({createPage, graphql}) => {
 
     const postTemplate = resolve(__dirname, '..', 'src/templates/article.tsx');
 
-    allStrapiArticle.data?.allStrapiArticle.nodes.forEach(node => {
+    const articleNodes = allStrapiArticle.data?.allStrapiArticle.nodes ?? [];
+
+    articleNodes.forEach(node => {
         const path = `/article/${requireSlug('article', node)}/`;
+        const domaine = DOMAINES.find(d => d.tag === node.domaine);
         createPage({
             path: path,
             component: postTemplate, //`${postTemplate}?__contentFilePath=${node.internal.contentFilePath}`,
             context: {
                 ...node,
-                domaineOf: DOMAINES.find(d => d.tag === node.domaine)?.of,
-                domaineTitle: DOMAINES.find(d => d.tag === node.domaine)?.title,
+                domaineOf: domaine?.of,
+                domaineTitle: domaine?.title,
                 breadcrumb: [...galleryTrail(node.domaine, node.echelle), {title: node.titre, url: path}]
             }
           });    
@@ -104,6 +107,7 @@ export const createArticles = async ({createPage, graphql}) => {
                         file(relativePath: { eq: "categories/${domaine.tag}.png" } ) {
                             childImageSharp {
                                 gatsbyImageData(
+                                    width: 600,
                                     transformOptions: {
                                         fit: INSIDE
                                     },
@@ -114,16 +118,12 @@ export const createArticles = async ({createPage, graphql}) => {
                     }`
                 )
 
-            const echellesData = await graphql(`
-                query {
-                    allStrapiArticle(filter: {
-                        domaine: { eq: "${domaine.tag}" }
-                    })
-                    {
-                        distinct(field: { echelle: SELECT } )
-                    }
-              }`);
-            const echelles = echellesData.data?.allStrapiArticle.distinct.map(data => ({ title: data, tag: echelleTag(data) })) 
+            const scaleTitles: string[] = articleNodes.filter(node => node.domaine === domaine.tag && node.echelle).map(node => node.echelle);
+            const echelles = [...new Set(scaleTitles)].sort().map(title => ({
+                title,
+                tag: echelleTag(title),
+                count: scaleTitles.filter(t => t === title).length,
+            }));
             
             return { title: domaine.title, tag: domaine.tag, slug: domaine.slug, echelles: echelles, image: imageData.data.file}
         }
@@ -137,21 +137,24 @@ export const createArticles = async ({createPage, graphql}) => {
 
 
     for (const domaine of domaines) {
-        const echelleCards = [];
-        for (const echelle of domaine.echelles) {
-            const articlesData = await graphql(`
+        // The template queries its articles itself; these are the query's variables.
+        const scaleDomaine = {title: domaine.title, slug: domaine.slug, echelles: domaine.echelles.map(({title, tag}) => ({title, tag}))};
+        const echelleCards = await Promise.all(domaine.echelles.map(async echelle => {
+            createPage({
+                path: `/galeries/${domaine.slug}/${echelle.tag}/`,
+                component: resolve(__dirname, '..', 'src/templates/categorie.tsx'),
+                context: {domaine: scaleDomaine, echelle: {title: echelle.title, tag: echelle.tag}, domaineTag: domaine.tag, echelleTitle: echelle.title, breadcrumb: galleryTrail(domaine.tag, echelle.title)}
+            });
+
+            // No dedicated scale artwork exists: the newest model of the scale stands in for it.
+            const newest = await graphql(`
                 query {
                     allStrapiArticle(filter: {
                         echelle: { eq: "${echelle.title}" },
                         domaine: { eq: "${domaine.tag}" }
-                    }, sort: {date: DESC})
+                    }, sort: {date: DESC}, limit: 1)
                     {
                         nodes {
-                            documentId
-                            slug
-                            echelle
-                            domaine
-                            titre
                             couverture {
                                 localFile {
                                     childImageSharp {
@@ -165,22 +168,10 @@ export const createArticles = async ({createPage, graphql}) => {
                             }
                         }
                     }
-                }`)
-
-            const articles = articlesData.data.allStrapiArticle.nodes.map(data => {
-                return { title: data.titre, slug: requireSlug('article', data), image: data.couverture[0].localFile.childImageSharp.gatsbyImageData}
-            })
-
-            createPage({
-                path: `/galeries/${domaine.slug}/${echelle.tag}/`,
-                component: resolve(__dirname, '..', 'src/templates/categorie.tsx'),
-                // The template queries its articles itself; these are the query's variables.
-                context: {domaine: domaine, echelle: echelle, domaineTag: domaine.tag, echelleTitle: echelle.title, breadcrumb: galleryTrail(domaine.tag, echelle.title)}
-              });
-
-            // No dedicated scale artwork exists: the newest model of the scale stands in for it.
-            echelleCards.push({ title: echelle.title, tag: echelle.tag, image: articles[0]?.image, count: articles.length });
-        }
+                }`);
+            const image = newest.data.allStrapiArticle.nodes[0]?.couverture[0]?.localFile.childImageSharp.gatsbyImageData;
+            return { title: echelle.title, tag: echelle.tag, image, count: echelle.count };
+        }));
 
         createPage({
             path: `/galeries/${domaine.slug}/`,
