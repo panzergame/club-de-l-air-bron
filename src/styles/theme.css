@@ -81,3 +81,9 @@ h3,
 .text-measure {
   max-width: 70ch;
 }
+
+/* The page background is grey, so fields keep a white fill to read as editable. */
+.form-control,
+.form-select {
+  background-color: #fff;
+}

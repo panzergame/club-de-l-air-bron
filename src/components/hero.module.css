@@ -1,0 +1,61 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(380px, 62vh, 600px);
+  overflow: hidden;
+  background: var(--club-blue-dark);
+  color: #fff;
+}
+
+.image,
+.shade {
+  position: absolute;
+  inset: 0;
+}
+
+.image > * {
+  width: 100%;
+  height: 100%;
+}
+
+/* Keeps white text readable whatever the photo underneath. */
+.shade {
+  background: linear-gradient(to top, rgba(14, 14, 90, 0.88) 0%, rgba(14, 14, 90, 0.45) 55%, rgba(14, 14, 90, 0.15) 100%);
+}
+
+.content {
+  position: relative;
+  padding-top: 64px;
+  padding-bottom: 56px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--club-on-blue-muted);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.title {
+  max-width: 18ch;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.5rem, 6vw, 4.25rem);
+  line-height: 1;
+}
+
+.lead {
+  max-width: 52ch;
+  margin: 16px 0 0;
+  font-size: 1.25rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}

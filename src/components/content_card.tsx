@@ -30,8 +30,17 @@ const ContentCard: React.FC<ContentCardProps> = ({ title, subtitle, url, image, 
   )
 }
 
-export const CardGrid: React.FC<React.PropsWithChildren<{ twoOnPhones?: boolean }>> = ({ twoOnPhones, children }) => (
-  <div className={twoOnPhones ? `${styles.grid} ${styles.twoOnPhones}` : styles.grid}>{children}</div>
-)
+type CardGridProps = React.PropsWithChildren<{
+  twoOnPhones?: boolean
+  // For a fixed set of three cards, so no row is left with an empty slot.
+  three?: boolean
+  // A single swipeable row on phones, for a short list that would leave one card alone.
+  scrollOnPhones?: boolean
+}>
+
+export const CardGrid: React.FC<CardGridProps> = ({ twoOnPhones, three, scrollOnPhones, children }) => {
+  const classes = [styles.grid, twoOnPhones && styles.twoOnPhones, three && styles.three, scrollOnPhones && styles.scrollOnPhones]
+  return <div className={classes.filter(Boolean).join(" ")}>{children}</div>
+}
 
 export default ContentCard

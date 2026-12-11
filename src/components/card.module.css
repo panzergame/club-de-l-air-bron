@@ -76,3 +76,40 @@
   color: var(--club-text-muted);
   font-size: 0.9375rem;
 }
+
+.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 575.98px) {
+  .three {
+    gap: 12px;
+  }
+
+  .three .title {
+    font-size: 1rem;
+  }
+
+  .three .body {
+    padding: 10px 12px 12px;
+  }
+
+  .scrollOnPhones {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 72%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin: 0 calc(var(--bs-gutter-x, 1.5rem) * -0.5);
+    padding: 0 calc(var(--bs-gutter-x, 1.5rem) * 0.5) 8px;
+    scroll-padding: 0 calc(var(--bs-gutter-x, 1.5rem) * 0.5);
+  }
+
+  .scrollOnPhones > * {
+    scroll-snap-align: start;
+  }
+
+  .scrollOnPhones .title {
+    font-size: 1.125rem;
+  }
+}

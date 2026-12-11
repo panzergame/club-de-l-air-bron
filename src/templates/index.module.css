@@ -1,0 +1,40 @@
+.section {
+  margin-top: 56px;
+}
+
+.section:first-child {
+  margin-top: 0;
+}
+
+.sectionHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.expo {
+  padding: 28px;
+  border-radius: 8px;
+  background: var(--club-blue-tint);
+}
+
+.poster {
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(42, 41, 255, 0.18);
+}
+
+.expoEyebrow {
+  margin: 0 0 6px;
+  color: var(--club-blue);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.expoTitle {
+  margin-bottom: 12px;
+}

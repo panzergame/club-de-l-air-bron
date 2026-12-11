@@ -8,12 +8,7 @@ export const requireSlug = (type: string, node: { slug?: string, documentId: str
     return node.slug;
 };
 
-// `tag` is the Strapi value, `slug` the URL segment, `of` the "maquette d'avion" complement.
-export const DOMAINES = [
-    {title: 'Avions', tag: 'avion', slug: 'avions', of: "d'avion"},
-    {title: 'Blindé', tag: 'blinde', slug: 'blindes', of: 'de blindé'},
-    {title: 'Voiture', tag: 'voiture', slug: 'voitures', of: 'de voiture'}
-];
+import { DOMAINES } from '../src/domaines';
 
 const echelleTag = (echelle: string) => echelle.replace('/', '_');
 
@@ -194,39 +189,8 @@ export const createArticles = async ({createPage, graphql}) => {
         });
     }
 
-    const latestStrapiArticle = await graphql(`
-    query {
-        allStrapiArticle(sort: {date: DESC}, limit: 5) {
-            nodes {
-                titre
-                date
-                documentId
-                slug
-                auteur
-                couverture {
-                    localFile {
-                        childImageSharp {
-                            gatsbyImageData(
-                                placeholder: NONE
-                                transformOptions: {
-                                    fit: INSIDE
-                                },
-                            )
-                        }
-                    }
-                }
-            }
-        }
-    }
-    `);
-
-    const latestArticles = latestStrapiArticle.data?.allStrapiArticle.nodes.map(data => {
-        return { title: data.titre, auteur: data.auteur, slug: requireSlug('article', data), image: data.couverture[0].localFile.childImageSharp.gatsbyImageData}
-    })
-
     createPage({
         path: '/',
         component: resolve(__dirname, '..', 'src/templates/index.tsx'),
-        context: {articles: latestArticles}
     });
 }

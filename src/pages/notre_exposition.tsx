@@ -1,57 +1,93 @@
 import * as React from "react"
 import type { HeadFC, PageProps } from "gatsby"
-import PageContainer from "../components/page_container"
-import { MapContainer, TileLayer, Marker } from 'react-leaflet'
-import {Container, Row, Col } from "react-bootstrap"
+import { graphql, Link, useStaticQuery } from "gatsby"
+import { Row, Col } from "react-bootstrap"
 import { StaticImage } from "gatsby-plugin-image"
+import PageContainer from "../components/page_container"
+import PageTitle from "../components/page_title"
+import InfoCard from "../components/info_card"
+import PlaceMap from "../components/place_map"
 import Seo, { useSiteMetadata, absoluteUrl } from "../components/seo"
-import { EXPOSITION, expositionSchedule, expositionPriceText, expositionJsonLd } from "../club"
+import { useExpositionUpcoming } from "../components/use_exposition_upcoming"
+import {
+  EXPOSITION,
+  FACEBOOK_URL,
+  expositionTitle,
+  expositionSchedule,
+  expositionPriceText,
+  expositionJsonLd,
+  isExpositionUpcoming,
+} from "../club"
 import poster from "../../resources/images/expo/bron2026.jpg"
 
-const VENUE: [number, number] = [EXPOSITION.venue.latitude, EXPOSITION.venue.longitude]
+const venueAddress = `${EXPOSITION.venue.streetAddress}, ${EXPOSITION.venue.postalCode} ${EXPOSITION.venue.addressLocality}`
+
+const Upcoming: React.FC = () => (
+  <>
+    <PageTitle
+      eyebrow="Notre exposition"
+      title={expositionTitle()}
+      lead={`Le Club de l'air Lyon-Bron vous accueille pour deux jours d'exposition de maquettes à l'${EXPOSITION.venue.name}.`}
+    />
+    <Row className="g-5">
+      <Col md={5} lg={4}>
+        <StaticImage src="../../resources/images/expo/bron2026.jpg" alt="Affiche de l'exposition de maquettes de Bron" placeholder="blurred" className="rounded shadow-sm" />
+      </Col>
+      <Col md={7} lg={8}>
+        <Row className="g-4 mb-4">
+          <Col lg={6}>
+            <InfoCard title="Horaires">
+              <p>{expositionSchedule()}</p>
+            </InfoCard>
+          </Col>
+          <Col lg={6}>
+            <InfoCard title="Entrée">
+              <p>{expositionPriceText()}</p>
+            </InfoCard>
+          </Col>
+          <Col lg={6}>
+            <InfoCard title="Au programme">
+              <p>{EXPOSITION.activities}</p>
+            </InfoCard>
+          </Col>
+          <Col lg={6}>
+            <InfoCard title="Lieu" action={<a href={`geo:${EXPOSITION.venue.latitude},${EXPOSITION.venue.longitude}`}>Ouvrir dans une application de cartes →</a>}>
+              <p>{EXPOSITION.venue.name}<br />{venueAddress}</p>
+            </InfoCard>
+          </Col>
+        </Row>
+        <PlaceMap latitude={EXPOSITION.venue.latitude} longitude={EXPOSITION.venue.longitude} />
+      </Col>
+    </Row>
+  </>
+)
+
+const Past: React.FC = () => (
+  <>
+    <PageTitle
+      eyebrow="Notre exposition"
+      title="L'exposition de Bron"
+      lead="Chaque année, le club organise une exposition de maquettes à Bron. La prochaine édition sera annoncée ici dès que ses dates seront fixées."
+    />
+    <p>
+      En attendant, suivez les nouvelles du club sur <a href={FACEBOOK_URL}>Facebook</a> ou retrouvez les{" "}
+      <Link to="/expositions/">expositions auxquelles participe le club</Link>.
+    </p>
+  </>
+)
 
 const Page: React.FC<PageProps> = () => {
+  const upcoming = useExpositionUpcoming()
+
   return (
     <PageContainer>
-      <h1 className="h2">L'exposition de Bron</h1>
-
-      <Container>
-        <Row>
-          <Col>
-            <StaticImage class="my-5" src="../../resources/images/expo/expo_panorama.jpg" alt="Vue d'ensemble des tables de l'exposition de maquettes de Bron" objectFit="contain" className="h-100" placeholder="none"/>
-          </Col>
-        </Row>
-        <Row>
-          <Col sm={5}>
-            <StaticImage src="../../resources/images/expo/bron2026.jpg" alt="Affiche de l'exposition de maquettes de Bron" objectFit="contain" className="h-100" placeholder="none"/>
-          </Col>
-          <Col class="my-auto" sm={7}>
-            <p>Le club de l'air de bron est heureux de vous annoncer une exposition sur deux jours à l'{EXPOSITION.venue.name.toLowerCase()} de Bron</p>
-
-            <h3>Activités</h3>
-            {EXPOSITION.activities}
-
-            <h3>Horaire</h3>
-            {expositionSchedule()}
-            <h3>Lieu</h3>
-            <a href={`geo:${VENUE.join(",")}`}>{EXPOSITION.venue.name}</a>, {EXPOSITION.venue.streetAddress} {EXPOSITION.venue.postalCode} {EXPOSITION.venue.addressLocality}
-
-            <MapContainer style={{ height: '400px' }} center={VENUE} zoom={25} scrollWheelZoom={true}>
-              <TileLayer
-                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-              />
-              <Marker position={VENUE}>
-              </Marker>
-            </MapContainer>
-
-            <h3>Accès</h3>
-            {expositionPriceText()}
-          </Col>
-        </Row>
-      </Container>
-
-
+      {upcoming ? <Upcoming /> : <Past />}
+      <StaticImage
+        src="../../resources/images/expo/expo_panorama.jpg"
+        alt="Vue d'ensemble des tables de l'exposition de maquettes de Bron"
+        placeholder="blurred"
+        className="rounded mt-5"
+      />
     </PageContainer>
   )
 }
@@ -60,13 +96,27 @@ export default Page
 
 export const Head: HeadFC = ({ location }) => {
   const { siteUrl } = useSiteMetadata()
+  const { site } = useStaticQuery<{ site: { buildTime: string } }>(graphql`
+    query NotreExpositionBuildTime {
+      site {
+        buildTime
+      }
+    }
+  `)
+  // Search engines read the built page: an Event entry for a show that is over would be wrong.
+  const upcoming = isExpositionUpcoming(new Date(site.buildTime))
+
   return (
     <Seo
       title="Notre exposition de maquettes à Bron"
-      description={`Exposition de maquettes du Club de l'air Lyon-Bron à l'${EXPOSITION.venue.name}, Bron. ${expositionSchedule()}. ${EXPOSITION.activities}.`}
+      description={
+        upcoming
+          ? `Exposition de maquettes du Club de l'air Lyon-Bron à l'${EXPOSITION.venue.name}, Bron. ${expositionSchedule()}. ${EXPOSITION.activities}.`
+          : "Chaque année, le Club de l'air Lyon-Bron organise une exposition de maquettes à Bron."
+      }
       pathname={location.pathname}
-      image={poster}
-      jsonLd={expositionJsonLd(siteUrl, absoluteUrl(siteUrl, poster))}
+      image={upcoming ? poster : undefined}
+      jsonLd={upcoming ? expositionJsonLd(siteUrl, absoluteUrl(siteUrl, poster)) : undefined}
     />
   )
 }
