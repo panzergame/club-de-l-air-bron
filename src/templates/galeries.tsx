@@ -1,31 +1,23 @@
 import * as React from "react"
 import type { HeadFC, PageProps } from "gatsby"
-import { graphql, useStaticQuery, Link } from 'gatsby'
+import type { ImageDataLike } from "gatsby-plugin-image"
 import PageContainer from "../components/page_container"
-import DomainCard from "../components/domain_card"
+import PageTitle from "../components/page_title"
+import ContentCard, { CardGrid } from "../components/content_card"
 import Seo from "../components/seo"
-import {Row, Col} from "react-bootstrap"
 
-const Page: React.FC<PageProps> = ({ pageContext }) => {
-    const domaines = pageContext;
+type Domaine = { title: string; tag: string; slug: string; image: ImageDataLike }
 
-    return (
-    <PageContainer>
-        <h1 className="h2">Galeries</h1>
-        <Row xs={1} sm={2} lg={3} className="g-4">
-        {
-            Object.values(domaines).map((domaine) => (
-              <Col key={domaine.tag}>
-                <DomainCard domaine={domaine}/>
-              </Col>
-            ))
-        }
-        </Row>
-	</PageContainer>
-  )
-}
-
-
+const Page: React.FC<PageProps<object, Domaine[]>> = ({ pageContext }) => (
+  <PageContainer>
+    <PageTitle title="Galeries" lead="Avions, blindés et voitures réalisés par les membres, classés par échelle." />
+    <CardGrid>
+      {Object.values(pageContext).map((domaine) => (
+        <ContentCard key={domaine.tag} title={domaine.title} url={`/galeries/${domaine.slug}/`} image={domaine.image} fit="contain" />
+      ))}
+    </CardGrid>
+  </PageContainer>
+)
 
 export default Page
 

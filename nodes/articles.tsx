@@ -41,7 +41,7 @@ export const createArticles = async ({createPage, graphql}) => {
         allStrapiArticle {
             nodes {
                 titre
-                date(formatString: "DD MMMM, YYYY",  locale:"fr")
+                date(formatString: "D MMMM YYYY",  locale:"fr")
                 isoDate: date
                 documentId
                 slug
@@ -96,6 +96,7 @@ export const createArticles = async ({createPage, graphql}) => {
             context: {
                 ...node,
                 domaineOf: DOMAINES.find(d => d.tag === node.domaine)?.of,
+                domaineTitle: DOMAINES.find(d => d.tag === node.domaine)?.title,
                 breadcrumb: [...galleryTrail(node.domaine, node.echelle), {title: node.titre, url: path}]
             }
           });    
@@ -160,8 +161,8 @@ export const createArticles = async ({createPage, graphql}) => {
                                 localFile {
                                     childImageSharp {
                                         gatsbyImageData(
-                                            width: 270
-                                            height: 270
+                                            width: 400
+                                            height: 400
                                             placeholder: NONE
                                         )
                                     }
@@ -178,11 +179,12 @@ export const createArticles = async ({createPage, graphql}) => {
             createPage({
                 path: `/galeries/${domaine.slug}/${echelle.tag}/`,
                 component: resolve(__dirname, '..', 'src/templates/categorie.tsx'),
-                context: {domaine: domaine, echelle: echelle, articles: articles, breadcrumb: galleryTrail(domaine.tag, echelle.title)}
+                // The template queries its articles itself; these are the query's variables.
+                context: {domaine: domaine, echelle: echelle, domaineTag: domaine.tag, echelleTitle: echelle.title, breadcrumb: galleryTrail(domaine.tag, echelle.title)}
               });
 
             // No dedicated scale artwork exists: the newest model of the scale stands in for it.
-            echelleCards.push({ title: echelle.title, tag: echelle.tag, image: articles[0]?.image });
+            echelleCards.push({ title: echelle.title, tag: echelle.tag, image: articles[0]?.image, count: articles.length });
         }
 
         createPage({

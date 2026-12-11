@@ -10,7 +10,7 @@ export const createExpositions = async ({createPage, graphql}) => {
         allStrapiExposition {
             nodes {
                 titre
-                date(formatString: "DD MMMM, YYYY",  locale:"fr")
+                date(formatString: "D MMMM YYYY",  locale:"fr")
                 documentId
                 slug
                 lieu
@@ -73,18 +73,8 @@ export const createExpositions = async ({createPage, graphql}) => {
           });    
     });
 
-    const expositionSummary = allStrapiExposition.data?.allStrapiExposition.nodes.map(node =>
-        {
-            return {
-                slug: requireSlug('exposition', node),
-                title: node.titre,
-                image: node.couverture[0].localFile.childImageSharp.gatsbyImageData
-            }
-        })
-
     createPage({
-        path: '/expositions',
+        path: '/expositions/',
         component: resolve(__dirname, '..', 'src/templates/expositions.tsx'),
-        context: {expositions: expositionSummary}
       }); 
 }

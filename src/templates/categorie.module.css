@@ -1,0 +1,41 @@
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0 24px;
+}
+
+.scales {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.scalesLabel {
+  margin-right: 4px;
+  color: var(--club-text-muted);
+}
+
+.scale {
+  padding: 8px 16px;
+  border: 1px solid #c9ceff;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--club-blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.scale:hover {
+  border-color: var(--club-blue);
+}
+
+.scaleActive,
+.scaleActive:hover {
+  border-color: var(--club-blue);
+  background: var(--club-blue);
+  color: #fff;
+}

@@ -5,13 +5,19 @@ import Mardown from "../components/mardown"
 import Seo, { useSiteMetadata, excerpt } from "../components/seo"
 import Breadcrumb, { breadcrumbJsonLd } from "../components/breadcrumb"
 
-const Exposition: React.FC<PageProps> = ({ pageContext }) => {
+const Exposition: React.FC<PageProps<object, any>> = ({ pageContext }) => {
+  const details = [
+    pageContext.date && `le ${pageContext.date}`,
+    pageContext.lieu && `à ${pageContext.lieu}`,
+    pageContext.organisateur && `par ${pageContext.organisateur}`,
+  ].filter(Boolean)
+
   return (
     <PageContainer>
-      <Breadcrumb items={pageContext.breadcrumb}/>
-	    <h1 className="h2">{pageContext.titre}</h1>
-	    <p>Organisé le {pageContext.date} à {pageContext.lieu} par {pageContext.organisateur}</p>
-      <Mardown content={pageContext.content}/>
+      <Breadcrumb items={pageContext.breadcrumb} />
+      <h1 className="m-0">{pageContext.titre}</h1>
+      {details.length > 0 && <p className="mt-3 mb-4 text-body-secondary">Organisée {details.join(" ")}</p>}
+      <Mardown content={pageContext.content} />
     </PageContainer>
   )
 }

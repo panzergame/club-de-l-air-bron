@@ -4,13 +4,13 @@ import remarkGfm from 'remark-gfm'
 import remarkBreaks from 'remark-breaks'
 import Gallery from '@browniebroke/gatsby-image-gallery'
 import {visit} from "unist-util-visit"
+import * as styles from './mardown.module.css'
 
 type MardownProps = {
   content: any
 }
 
 function make_images_group(tree) {
-  console.log(tree)
   function visitor(node) {
     let new_children = []
     
@@ -51,11 +51,9 @@ function make_images_group(tree) {
   }
   
   visit(tree, node => node.tagName === 'p', visitor)
-
-  console.log(tree)
 }
 
-const Mardown: React.FC = (props: MardownProps) => {
+const Mardown: React.FC<MardownProps> = (props) => {
   const medias = props.content.medias;
 
   function find_image_by_src(src: String) {
@@ -74,7 +72,7 @@ const Mardown: React.FC = (props: MardownProps) => {
         gallery: ({node, ...props}) => {
           const images = node.__images.map(image => find_image_by_src(image.properties.src))
           return (
-              <Gallery images={images} gutter="0" mdColWidth="20"/>
+              <Gallery images={images} gutter="6px" colWidth={50} mdColWidth={100 / 3} imgClass={styles.thumb}/>
           )
         }
       }}
