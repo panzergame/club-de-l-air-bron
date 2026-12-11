@@ -1,5 +1,6 @@
 import * as React from "react"
 import type { HeadFC, PageProps } from "gatsby"
+import { Link } from "gatsby"
 import { Row, Col } from "react-bootstrap"
 import Form from "react-bootstrap/Form"
 import Button from "react-bootstrap/Button"
@@ -31,7 +32,7 @@ const Page: React.FC<PageProps> = () => (
         </Form>
       </Col>
       <Col lg={5}>
-        <InfoCard title="Nous rencontrer">
+        <InfoCard title="Nous rencontrer" action={<Link to="/reunions/">Voir le calendrier →</Link>}>
           <p>Le club se réunit un samedi sur deux au {formatAddress(MEETING_PLACE)}.</p>
           <p>Retrouvez aussi les nouvelles du club sur <a href={FACEBOOK_URL}>Facebook</a>.</p>
         </InfoCard>
