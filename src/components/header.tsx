@@ -1,8 +1,8 @@
 import * as React from "react"
 import { Link } from "gatsby"
 import { StaticImage } from "gatsby-plugin-image"
-import { expositionDates, expositionTitle } from "../club"
-import { useExpositionUpcoming } from "./use_exposition_upcoming"
+import { expositionDates } from "../club"
+import { useExposition } from "./use_exposition"
 import * as styles from "./header.module.css"
 
 type NavItem = { label: string; to: string; sections: string[] }
@@ -26,7 +26,7 @@ const isActive = (item: NavItem, pathname: string) =>
 const MENU_ID = "menu-principal-mobile"
 
 const Header: React.FC<{ pathname: string }> = ({ pathname }) => {
-  const expoUpcoming = useExpositionUpcoming()
+  const { expo, upcoming } = useExposition()
   const [open, setOpen] = React.useState(false)
   const burgerRef = React.useRef<HTMLButtonElement>(null)
 
@@ -79,9 +79,9 @@ const Header: React.FC<{ pathname: string }> = ({ pathname }) => {
                 {item.label}
               </Link>
             ))}
-            {expoUpcoming && (
+            {expo && upcoming && (
               <Link to={EXPO_PATH} className={expoActive ? `${styles.expo} ${styles.expoActive}` : styles.expo}>
-                {expositionTitle()}
+                {expo.name}
               </Link>
             )}
           </nav>
@@ -111,9 +111,9 @@ const Header: React.FC<{ pathname: string }> = ({ pathname }) => {
                 {item.label}
               </Link>
             ))}
-            {expoUpcoming && (
+            {expo && upcoming && (
               <Link to={EXPO_PATH} className={styles.panelExpo}>
-                {expositionTitle()} · {expositionDates()}
+                {expo.name} · {expositionDates(expo)}
               </Link>
             )}
           </nav>

@@ -9,6 +9,8 @@ const strapiConfig = {
   apiURL: process.env.STRAPI_API_URL,
   accessToken: process.env.STRAPI_TOKEN,
   collectionTypes: ["article", "exposition"],
+  // Its components and poster come with the default `populate: "*"` of single types.
+  singleTypes: ["notre-exposition"],
 };
 
 const config: GatsbyConfig = {

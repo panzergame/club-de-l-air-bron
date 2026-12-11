@@ -1,15 +1,15 @@
 import * as React from "react"
 import { graphql, Link } from "gatsby"
 import type { HeadFC, PageProps } from "gatsby"
-import { StaticImage, ImageDataLike } from "gatsby-plugin-image"
+import { GatsbyImage, StaticImage, ImageDataLike } from "gatsby-plugin-image"
 import { Container, Row, Col } from "react-bootstrap"
 import Hero from "../components/hero"
 import ContentCard, { ArticleCard, ArticleSummary, CardGrid } from "../components/content_card"
 import SectionHeading from "../components/section_heading"
 import InfoCard from "../components/info_card"
 import Seo, { useSiteMetadata, absoluteUrl } from "../components/seo"
-import { useExpositionUpcoming } from "../components/use_exposition_upcoming"
-import { clubJsonLd, EXPOSITION, MEETING_PLACE, FACEBOOK_URL, formatAddress, expositionTitle, expositionSchedule, expositionPriceText } from "../club"
+import { useExposition } from "../components/use_exposition"
+import { clubJsonLd, MEETING_PLACE, FACEBOOK_URL, formatAddress, expositionSchedule, expositionPriceText } from "../club"
 import { DOMAINES } from "../domaines"
 import logo from "../../resources/images/logo-club-fond-bleu.png"
 import * as styles from "./index.module.css"
@@ -20,7 +20,7 @@ type HomeData = {
 }
 
 const Page: React.FC<PageProps<HomeData>> = ({ data }) => {
-  const upcoming = useExpositionUpcoming()
+  const { expo, poster, upcoming } = useExposition()
   const domaineImage = (tag: string) => data.domaines.nodes.find((file) => file.name === tag)
 
   return (
@@ -47,20 +47,22 @@ const Page: React.FC<PageProps<HomeData>> = ({ data }) => {
       />
 
       <Container className="py-5">
-        {upcoming && (
+        {expo && upcoming && (
           <section className={styles.expo}>
             <Row className="g-4 align-items-center">
               <Col md={4} lg={3}>
-                <Link to="/notre_exposition/">
-                  <StaticImage src="../../resources/images/expo/bron2026.jpg" alt="Affiche de l'exposition de maquettes de Bron" width={300} placeholder="blurred" className={styles.poster} />
-                </Link>
+                {poster && (
+                  <Link to="/notre_exposition/">
+                    <GatsbyImage image={poster.image} alt={poster.alt} className={styles.poster} />
+                  </Link>
+                )}
               </Col>
               <Col md={8} lg={9}>
                 <p className="eyebrow">Notre exposition</p>
-                <h2 className={styles.expoTitle}>{expositionTitle()}</h2>
-                <p className="mb-1 fw-semibold">{expositionSchedule()}</p>
-                <p className="mb-1">{EXPOSITION.venue.name}, {formatAddress(EXPOSITION.venue)}</p>
-                <p>{EXPOSITION.activities}. Entrée : {expositionPriceText()}.</p>
+                <h2 className={styles.expoTitle}>{expo.name}</h2>
+                <p className="mb-1 fw-semibold">{expositionSchedule(expo)}</p>
+                <p className="mb-1">{expo.venue.name}, {formatAddress(expo.venue)}</p>
+                <p>{expo.activities}. Entrée : {expositionPriceText(expo)}.</p>
                 <Link to="/notre_exposition/" className="btn btn-primary">Toutes les infos</Link>
               </Col>
             </Row>
