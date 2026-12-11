@@ -1,7 +1,7 @@
-// `tag` is the Strapi value, `slug` the URL segment, `of` the "maquette d'avion" complement.
+// `tag` is the Strapi value and the key of its title in locales/ (domaines.<tag>), `slug` the URL
+// segment (the same in both languages), `of` the French "maquette d'avion" complement.
 export const DOMAINES = [
-    {title: 'Avions', tag: 'avion', slug: 'avions', of: "d'avion"},
-    {title: 'Blindé', tag: 'blinde', slug: 'blindes', of: 'de blindé'},
-    {title: 'Voiture', tag: 'voiture', slug: 'voitures', of: 'de voiture'}
+    {tag: 'avion', slug: 'avions', of: "d'avion"},
+    {tag: 'blinde', slug: 'blindes', of: 'de blindé'},
+    {tag: 'voiture', slug: 'voitures', of: 'de voiture'}
 ];
-

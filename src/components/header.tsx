@@ -1,7 +1,9 @@
 import * as React from "react"
-import { Link } from "gatsby"
 import { StaticImage } from "gatsby-plugin-image"
+import { useI18next } from "gatsby-plugin-react-i18next"
+import { Link } from "./lang"
 import { expositionDates } from "../club"
+import { LANGS, LANG_NAMES, Lang, asLang } from "../i18n"
 import { useExposition } from "./use_exposition"
 import * as styles from "./header.module.css"
 
@@ -10,23 +12,28 @@ type NavItem = { label: string; to: string; sections: string[] }
 // `sections` lists the path prefixes that belong to an item: articles live under /article/ but
 // are reached from the galleries, so that item stays highlighted there too.
 const NAV: NavItem[] = [
-  { label: "Accueil", to: "/", sections: [] },
-  { label: "Le club", to: "/le_club/", sections: ["/le_club/"] },
-  { label: "Réunions", to: "/reunions/", sections: ["/reunions/"] },
-  { label: "Galeries", to: "/galeries/", sections: ["/galeries/", "/article/"] },
-  { label: "Expositions", to: "/expositions/", sections: ["/expositions/", "/exposition/"] },
-  { label: "Contact", to: "/contact/", sections: ["/contact/", "/message_envoye/"] },
+  { label: "home", to: "/", sections: [] },
+  { label: "club", to: "/le_club/", sections: ["/le_club/"] },
+  { label: "meetings", to: "/reunions/", sections: ["/reunions/"] },
+  { label: "galleries", to: "/galeries/", sections: ["/galeries/", "/article/"] },
+  { label: "exhibitions", to: "/expositions/", sections: ["/expositions/", "/exposition/"] },
+  { label: "contact", to: "/contact/", sections: ["/contact/", "/message_envoye/"] },
 ]
 
 const EXPO_PATH = "/notre_exposition/"
 
-const isActive = (item: NavItem, pathname: string) =>
-  item.to === "/" ? pathname === "/" : item.sections.some((prefix) => pathname.startsWith(prefix))
+// `path` is the visited path without its language.
+const isActive = (item: NavItem, path: string) =>
+  item.to === "/" ? path === "/" : item.sections.some((prefix) => path.startsWith(prefix))
 
 const MENU_ID = "menu-principal-mobile"
 
 const Header: React.FC<{ pathname: string }> = ({ pathname }) => {
-  const { expo, upcoming } = useExposition()
+  const { t, language, originalPath } = useI18next()
+  const lang = asLang(language)
+  const other: Lang = lang === "fr" ? "en" : "fr"
+  const { expo, upcoming } = useExposition(lang)
+  const path = originalPath
   const [open, setOpen] = React.useState(false)
   const burgerRef = React.useRef<HTMLButtonElement>(null)
 
@@ -51,8 +58,8 @@ const Header: React.FC<{ pathname: string }> = ({ pathname }) => {
   }, [open])
 
   const linkClass = (item: NavItem, base: string) =>
-    isActive(item, pathname) ? `${base} ${styles.active}` : base
-  const expoActive = pathname.startsWith(EXPO_PATH)
+    isActive(item, path) ? `${base} ${styles.active}` : base
+  const expoActive = path.startsWith(EXPO_PATH)
 
   return (
     <header className={styles.header}>
@@ -61,7 +68,7 @@ const Header: React.FC<{ pathname: string }> = ({ pathname }) => {
           <Link to="/" className={styles.brand}>
             <StaticImage
               src="../../resources/images/logo-club-clair.png"
-              alt="Logo du Club de l'air Lyon-Bron"
+              alt={t("logoAlt")}
               className={styles.logo}
               height={48}
               loading="eager"
@@ -73,10 +80,10 @@ const Header: React.FC<{ pathname: string }> = ({ pathname }) => {
             </span>
           </Link>
 
-          <nav className={styles.nav} aria-label="Menu principal">
+          <nav className={styles.nav} aria-label={t("nav.label")}>
             {NAV.map((item) => (
               <Link key={item.to} to={item.to} className={linkClass(item, styles.navLink)}>
-                {item.label}
+                {t(`nav.${item.label}`)}
               </Link>
             ))}
             {expo && upcoming && (
@@ -84,7 +91,36 @@ const Header: React.FC<{ pathname: string }> = ({ pathname }) => {
                 {expo.name}
               </Link>
             )}
+            {/* A Link with `language` also saves the choice, which unprefixed pages then redirect to. */}
+            <span className={styles.langSwitch} role="group" aria-label={t("langSwitch.label")}>
+              {LANGS.map((code) => (
+                <Link
+                  key={code}
+                  to={originalPath}
+                  language={code}
+                  hrefLang={code}
+                  lang={code}
+                  aria-label={LANG_NAMES[code]}
+                  aria-current={code === lang ? "true" : undefined}
+                  className={code === lang ? `${styles.langOption} ${styles.langCurrent}` : styles.langOption}
+                >
+                  {code.toUpperCase()}
+                </Link>
+              ))}
+            </span>
           </nav>
+
+          {/* Below the full menu width the switch moves next to the burger, so it stays one tap away. */}
+          <Link
+            to={originalPath}
+            language={other}
+            hrefLang={other}
+            lang={other}
+            aria-label={t("langSwitch.other")}
+            className={styles.langButton}
+          >
+            {other.toUpperCase()}
+          </Link>
 
           <button
             ref={burgerRef}
@@ -92,7 +128,7 @@ const Header: React.FC<{ pathname: string }> = ({ pathname }) => {
             className={styles.burger}
             aria-expanded={open}
             aria-controls={MENU_ID}
-            aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-label={open ? t("nav.close") : t("nav.open")}
             onClick={() => setOpen(!open)}
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -105,15 +141,15 @@ const Header: React.FC<{ pathname: string }> = ({ pathname }) => {
       {open && (
         <>
           <div className={styles.backdrop} aria-hidden="true" onClick={() => setOpen(false)} />
-          <nav id={MENU_ID} className={styles.panel} aria-label="Menu principal">
+          <nav id={MENU_ID} className={styles.panel} aria-label={t("nav.label")}>
             {NAV.map((item) => (
               <Link key={item.to} to={item.to} className={linkClass(item, styles.panelLink)}>
-                {item.label}
+                {t(`nav.${item.label}`)}
               </Link>
             ))}
             {expo && upcoming && (
               <Link to={EXPO_PATH} className={styles.panelExpo}>
-                {expo.name} · {expositionDates(expo)}
+                {expo.name} · {expositionDates(expo, lang)}
               </Link>
             )}
           </nav>

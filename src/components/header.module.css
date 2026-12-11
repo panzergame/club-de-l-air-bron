@@ -91,6 +91,54 @@
   color: var(--club-blue);
 }
 
+.langSwitch {
+  display: flex;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.langOption {
+  padding: 6px 10px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.langOption:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.langCurrent,
+.langCurrent:hover {
+  background: #fff;
+  color: var(--club-blue);
+}
+
+.langButton {
+  display: none;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+
+.langButton:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+}
+
 .burger {
   display: none;
   width: 44px;
@@ -166,6 +214,12 @@
 
   .burger {
     display: flex;
+  }
+
+  /* Pushes itself and the burger to the right, now that the nav between them is hidden. */
+  .langButton {
+    display: flex;
+    margin-left: auto;
   }
 
   .bar {

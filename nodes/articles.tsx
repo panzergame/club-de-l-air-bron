@@ -1,4 +1,5 @@
 import { resolve } from 'path';
+import type { CreatePagesArgs } from 'gatsby';
 
 // Pages are addressed by the Strapi slug; an entry without one would get a broken URL.
 export const requireSlug = (type: string, node: { slug?: string, documentId: string, titre: string }) => {
@@ -12,15 +13,35 @@ import { DOMAINES } from '../src/domaines';
 
 const echelleTag = (echelle: string) => echelle.replace('/', '_');
 
+type Translation = { translatedId: string, titre: string, content: string | null };
+
+// English texts of the entries of `kind`, by documentId. Pages are created once and
+// gatsby-plugin-react-i18next copies them for each language, so the context carries both
+// versions and templates pick theirs (localizeEntry in src/i18n.ts).
+export const fetchTranslations = async (graphql: CreatePagesArgs['graphql'], kind: string) => {
+    const result = await graphql<{ allStrapiTranslation: { nodes: Translation[] } }>(`
+        query {
+            allStrapiTranslation(filter: { kind: { eq: "${kind}" } }) {
+                nodes { translatedId titre content }
+            }
+        }`);
+    const translations = new Map((result.data?.allStrapiTranslation.nodes ?? []).map((node) => [node.translatedId, node]));
+    return (documentId: string) => {
+        const translation = translations.get(documentId);
+        return translation ? {titre: translation.titre, content: translation.content} : null;
+    };
+};
+
 // Path from the gallery root down to a domain and scale, ending on that page; stops early when
 // an article lacks one of them, so it never points at a gallery page that was not created.
+// Crumbs with a `key` are translated when rendered.
 const galleryTrail = (domaineTag?: string, echelle?: string) => {
-    const trail = [{title: 'Galeries', url: '/galeries/'}];
+    const trail: { key?: string, title?: string, url: string }[] = [{key: 'galleries.title', url: '/galeries/'}];
     const domaine = DOMAINES.find(d => d.tag === domaineTag);
     if (!domaine) {
         return trail;
     }
-    trail.push({title: domaine.title, url: `/galeries/${domaine.slug}/`});
+    trail.push({key: `domaines.${domaine.tag}`, url: `/galeries/${domaine.slug}/`});
     if (echelle) {
         trail.push({title: echelle, url: `/galeries/${domaine.slug}/${echelleTag(echelle)}/`});
     }
@@ -36,7 +57,6 @@ export const createArticles = async ({createPage, graphql}) => {
         allStrapiArticle {
             nodes {
                 titre
-                date(formatString: "D MMMM YYYY",  locale:"fr")
                 isoDate: date
                 documentId
                 slug
@@ -84,20 +104,21 @@ export const createArticles = async ({createPage, graphql}) => {
     const postTemplate = resolve(__dirname, '..', 'src/templates/article.tsx');
 
     const articleNodes = allStrapiArticle.data?.allStrapiArticle.nodes ?? [];
+    const translationOf = await fetchTranslations(graphql, 'article');
 
     articleNodes.forEach(node => {
         const path = `/article/${requireSlug('article', node)}/`;
         const domaine = DOMAINES.find(d => d.tag === node.domaine);
         createPage({
             path: path,
-            component: postTemplate, //`${postTemplate}?__contentFilePath=${node.internal.contentFilePath}`,
+            component: postTemplate,
             context: {
                 ...node,
+                translation: translationOf(node.documentId),
                 domaineOf: domaine?.of,
-                domaineTitle: domaine?.title,
                 breadcrumb: [...galleryTrail(node.domaine, node.echelle), {title: node.titre, url: path}]
             }
-          });    
+        });
     });
 
     const domaines = await Promise.all(DOMAINES.map(async domaine =>
@@ -125,21 +146,20 @@ export const createArticles = async ({createPage, graphql}) => {
                 count: scaleTitles.filter(t => t === title).length,
             }));
             
-            return { title: domaine.title, tag: domaine.tag, slug: domaine.slug, echelles: echelles, image: imageData.data.file}
+            return { tag: domaine.tag, slug: domaine.slug, echelles: echelles, image: imageData.data.file}
         }
     ))
 
     createPage({
         path: '/galeries/',
         component: resolve(__dirname, '..', 'src/templates/galeries.tsx'),
-        context: domaines
-      }); 
-
+        context: { domaines: domaines.map(({tag, slug, image}) => ({tag, slug, image})) }
+    });
 
     for (const domaine of domaines) {
-        // The template queries its articles itself; these are the query's variables.
-        const scaleDomaine = {title: domaine.title, slug: domaine.slug, echelles: domaine.echelles.map(({title, tag}) => ({title, tag}))};
         const echelleCards = await Promise.all(domaine.echelles.map(async echelle => {
+            // The template queries its articles itself; domaineTag and echelleTitle are the query's variables.
+            const scaleDomaine = {tag: domaine.tag, slug: domaine.slug, echelles: domaine.echelles.map(({title, tag}) => ({title, tag}))};
             createPage({
                 path: `/galeries/${domaine.slug}/${echelle.tag}/`,
                 component: resolve(__dirname, '..', 'src/templates/categorie.tsx'),
@@ -176,7 +196,7 @@ export const createArticles = async ({createPage, graphql}) => {
         createPage({
             path: `/galeries/${domaine.slug}/`,
             component: resolve(__dirname, '..', 'src/templates/domaine.tsx'),
-            context: {domaine: {title: domaine.title, slug: domaine.slug}, echelles: echelleCards, breadcrumb: galleryTrail(domaine.tag)}
+            context: {domaine: {tag: domaine.tag, slug: domaine.slug}, echelles: echelleCards, breadcrumb: galleryTrail(domaine.tag)}
         });
     }
 

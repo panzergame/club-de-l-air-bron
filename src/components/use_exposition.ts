@@ -1,27 +1,32 @@
 import { useEffect, useState } from "react"
 import { graphql, useStaticQuery } from "gatsby"
 import { getImage, IGatsbyImageData, ImageDataLike } from "gatsby-plugin-image"
-import { Exposition, StrapiExposition, isExpositionUpcoming, toExposition } from "../club"
+import { Exposition, ExpositionTranslation, StrapiExposition, isExpositionUpcoming, toExposition } from "../club"
+import type { Lang } from "../i18n"
 
 type ExpositionQuery = {
   site: { buildTime: string }
   strapiNotreExposition: (StrapiExposition & {
     affiche: { alternativeText?: string; localFile: ImageDataLike & { publicURL: string } }
   }) | null
+  translations: { nodes: ExpositionTranslation[] }
 }
 
 type ExpositionData = {
   // Null until an edition is published in Strapi.
   expo: Exposition | null
-  poster?: { image: IGatsbyImageData; alt: string; url: string }
+  // `alt` is the French text set in Strapi: callers write their own otherwise.
+  poster?: { image: IGatsbyImageData; alt?: string; url: string }
   // Whether the built HTML shows the show: what search engines read.
   upcomingAtBuild: boolean
   // Same, then corrected with the visitor's clock once the page is running.
   upcoming: boolean
+  // On English pages: whether the texts are DeepL's translation or the French original.
+  translated: boolean
 }
 
-export const useExposition = (): ExpositionData => {
-  const { site, strapiNotreExposition: node } = useStaticQuery<ExpositionQuery>(graphql`
+export const useExposition = (lang: Lang): ExpositionData => {
+  const { site, strapiNotreExposition: node, translations } = useStaticQuery<ExpositionQuery>(graphql`
     query NotreExposition {
       site {
         buildTime
@@ -55,13 +60,24 @@ export const useExposition = (): ExpositionData => {
           }
         }
       }
+      translations: allStrapiTranslation(filter: { kind: { eq: "notre-exposition" } }) {
+        nodes {
+          titre
+          activites
+          tarifs {
+            nom
+            prix
+          }
+        }
+      }
     }
   `)
-  const expo = node ? toExposition(node) : null
+  const translation = lang === "en" ? translations.nodes[0] : undefined
+  const expo = node ? toExposition(node, translation) : null
   const image = node ? getImage(node.affiche.localFile) : undefined
-  const poster = node && image
-    ? { image, alt: node.affiche.alternativeText || `Affiche de l'exposition ${node.titre}`, url: node.affiche.localFile.publicURL }
-    : undefined
+  // The alternative text set in Strapi is French and shared by both languages.
+  const alt = lang === "fr" ? node?.affiche.alternativeText || undefined : undefined
+  const poster = node && image ? { image, alt, url: node.affiche.localFile.publicURL } : undefined
 
   // The first render must match the HTML built on the server, so it uses the build date; the
   // visitor's clock only takes over after hydration, which hides a show that ended since the build.
@@ -72,5 +88,5 @@ export const useExposition = (): ExpositionData => {
     setUpcoming(expo !== null && isExpositionUpcoming(expo, new Date()))
   }, [])
 
-  return { expo, poster, upcomingAtBuild, upcoming }
+  return { expo, poster, upcomingAtBuild, upcoming, translated: translation !== undefined }
 }

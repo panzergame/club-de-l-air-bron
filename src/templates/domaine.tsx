@@ -1,33 +1,37 @@
 import * as React from "react"
+import { graphql } from "gatsby"
 import type { HeadFC, PageProps } from "gatsby"
 import type { ImageDataLike } from "gatsby-plugin-image"
+import { useTranslation } from "gatsby-plugin-react-i18next"
 import PageContainer from "../components/page_container"
 import PageTitle from "../components/page_title"
 import ContentCard, { CardGrid } from "../components/content_card"
-import Seo, { useSiteMetadata } from "../components/seo"
+import Seo, { PageI18n, useSiteMetadata } from "../components/seo"
 import Breadcrumb, { breadcrumbJsonLd, Crumb } from "../components/breadcrumb"
+import { headT, LocalesData } from "../components/head_t"
+import { asLang } from "../i18n"
 
 type DomaineContext = {
-  domaine: { title: string; slug: string }
+  i18n: PageI18n
+  domaine: { tag: string; slug: string }
   echelles: { title: string; tag: string; image?: ImageDataLike; count: number }[]
   breadcrumb: Crumb[]
 }
 
-const subtitle = (count: number) => `${count} montage${count > 1 ? "s" : ""}`
-
-const Page: React.FC<PageProps<object, DomaineContext>> = ({ pageContext }) => {
+const Page: React.FC<PageProps<LocalesData, DomaineContext>> = ({ pageContext }) => {
+  const { t } = useTranslation()
   const { domaine, echelles, breadcrumb } = pageContext
 
   return (
     <PageContainer>
       <Breadcrumb items={breadcrumb} />
-      <PageTitle eyebrow="Galerie" title={domaine.title} />
+      <PageTitle eyebrow={t("galleries.eyebrow")} title={t(`domaines.${domaine.tag}`)} />
       <CardGrid twoOnPhones>
         {echelles.map((echelle) => (
           <ContentCard
             key={echelle.tag}
             title={echelle.title}
-            subtitle={subtitle(echelle.count)}
+            subtitle={t("galleries.builds", { count: echelle.count })}
             url={`/galeries/${domaine.slug}/${echelle.tag}/`}
             image={echelle.image}
             ratio="1 / 1"
@@ -40,15 +44,33 @@ const Page: React.FC<PageProps<object, DomaineContext>> = ({ pageContext }) => {
 
 export default Page
 
-export const Head: HeadFC<object, DomaineContext> = ({ location, pageContext }) => {
+export const query = graphql`
+  query Domaine($language: String!) {
+    locales: allLocale(filter: { language: { eq: $language } }) {
+      edges {
+        node {
+          ns
+          data
+          language
+        }
+      }
+    }
+  }
+`
+
+export const Head: HeadFC<LocalesData, DomaineContext> = ({ data, location, pageContext }) => {
+  const t = headT(data)
   const { siteUrl } = useSiteMetadata()
-  const { domaine, breadcrumb } = pageContext
+  const { i18n, domaine, breadcrumb } = pageContext
+  const title = t(`domaines.${domaine.tag}`)
   return (
     <Seo
-      title={`Galerie ${domaine.title}`}
-      description={`${domaine.title} : les maquettes réalisées par les membres du Club de l'air Lyon-Bron, classées par échelle.`}
+      t={t}
+      i18n={i18n}
+      title={t("galleries.domainSeoTitle", { domaine: title })}
+      description={t("galleries.domainSeoDescription", { domaine: title })}
       pathname={location.pathname}
-      jsonLd={breadcrumbJsonLd(siteUrl, breadcrumb)}
+      jsonLd={breadcrumbJsonLd(siteUrl, asLang(i18n.language), t, breadcrumb)}
     />
   )
 }

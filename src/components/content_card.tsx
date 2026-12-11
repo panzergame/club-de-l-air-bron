@@ -1,6 +1,8 @@
 import * as React from "react"
-import { Link } from "gatsby"
 import { getImage, GatsbyImage, ImageDataLike } from "gatsby-plugin-image"
+import { useTranslation } from "gatsby-plugin-react-i18next"
+import { Link } from "./lang"
+import { useTranslatedTitle } from "./use_translated_title"
 import * as styles from "./card.module.css"
 
 type ContentCardProps = {
@@ -31,21 +33,26 @@ const ContentCard: React.FC<ContentCardProps> = ({ title, subtitle, url, image, 
 }
 
 export type ArticleSummary = {
+  documentId: string
   slug: string
   titre: string
   auteur?: string
   couverture: { localFile: ImageDataLike }[]
 }
 
-export const ArticleCard: React.FC<{ article: ArticleSummary; ratio?: string }> = ({ article, ratio }) => (
-  <ContentCard
-    title={article.titre}
-    subtitle={article.auteur ? `Par ${article.auteur}` : undefined}
-    url={`/article/${article.slug}/`}
-    image={article.couverture[0]?.localFile}
-    ratio={ratio}
-  />
-)
+export const ArticleCard: React.FC<{ article: ArticleSummary; ratio?: string }> = ({ article, ratio }) => {
+  const { t } = useTranslation()
+  const title = useTranslatedTitle("article")
+  return (
+    <ContentCard
+      title={title(article.documentId, article.titre)}
+      subtitle={article.auteur ? t("byAuthor", { author: article.auteur }) : undefined}
+      url={`/article/${article.slug}/`}
+      image={article.couverture[0]?.localFile}
+      ratio={ratio}
+    />
+  )
+}
 
 type CardGridProps = React.PropsWithChildren<{
   twoOnPhones?: boolean

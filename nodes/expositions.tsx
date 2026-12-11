@@ -1,5 +1,5 @@
 import { resolve } from 'path';
-import { requireSlug } from './articles';
+import { fetchTranslations, requireSlug } from './articles';
 
 export const createExpositions = async ({createPage, graphql}) => {
     const allStrapiExposition: {
@@ -10,7 +10,7 @@ export const createExpositions = async ({createPage, graphql}) => {
         allStrapiExposition {
             nodes {
                 titre
-                date(formatString: "D MMMM YYYY",  locale:"fr")
+                isoDate: date
                 documentId
                 slug
                 lieu
@@ -61,20 +61,23 @@ export const createExpositions = async ({createPage, graphql}) => {
 
     const postTemplate = resolve(__dirname, '..', 'src/templates/exposition.tsx');
 
+    const translationOf = await fetchTranslations(graphql, 'exposition');
+
     allStrapiExposition.data?.allStrapiExposition.nodes.forEach(node => {
         const path = `/exposition/${requireSlug('exposition', node)}/`;
         createPage({
             path: path,
-            component: postTemplate, //`${postTemplate}?__contentFilePath=${node.internal.contentFilePath}`,
+            component: postTemplate,
             context: {
                 ...node,
-                breadcrumb: [{title: 'Expositions', url: '/expositions/'}, {title: node.titre, url: path}]
+                translation: translationOf(node.documentId),
+                breadcrumb: [{key: 'exhibitions.title', url: '/expositions/'}, {title: node.titre, url: path}]
             }
-          });    
+        });
     });
 
     createPage({
         path: '/expositions/',
         component: resolve(__dirname, '..', 'src/templates/expositions.tsx'),
-      }); 
+    });
 }

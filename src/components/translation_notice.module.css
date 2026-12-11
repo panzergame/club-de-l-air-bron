@@ -1,0 +1,33 @@
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 24px;
+  padding: 14px 18px;
+  border: 1px solid #d2d6ff;
+  border-radius: 8px;
+  background: #eceeff;
+  line-height: 1.4;
+}
+
+.message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.message strong {
+  font-weight: 600;
+}
+
+.icon {
+  flex: none;
+  color: var(--club-blue);
+}
+
+.link {
+  margin-left: auto;
+  font-weight: 600;
+  text-decoration: none;
+}

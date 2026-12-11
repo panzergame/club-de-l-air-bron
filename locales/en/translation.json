@@ -1,0 +1,172 @@
+{
+  "skipToContent": "Skip to content",
+  "logoAlt": "Club de l'air Lyon-Bron logo",
+  "nav": {
+    "label": "Main menu",
+    "home": "Home",
+    "club": "The club",
+    "meetings": "Meetings",
+    "galleries": "Galleries",
+    "exhibitions": "Exhibitions",
+    "contact": "Contact",
+    "open": "Open menu",
+    "close": "Close menu"
+  },
+  "langSwitch": {
+    "label": "Language",
+    "other": "Version française"
+  },
+  "footer": {
+    "tagline": "Scale modelling and aviation club of the Lyon area.",
+    "meetings": "Meetings",
+    "when": "Every other Saturday",
+    "follow": "Follow the club"
+  },
+  "seo": {
+    "titleSuffix": "scale model club in Bron",
+    "description": "Scale modelling and aviation club based in Bron since 1972: aircraft, AFV and car models, meetings every other Saturday and a yearly show in Bron.",
+    "club": "Scale modelling and aviation club of the Lyon area, founded in 1968 and based in Bron since 1972."
+  },
+  "domaines": {
+    "avion": "Aircraft",
+    "blinde": "AFV",
+    "voiture": "Cars"
+  },
+  "byAuthor": "By {{author}}",
+  "openInMaps": "Open in a maps app →",
+  "seeCalendar": "See the calendar →",
+  "home": {
+    "eyebrow": "Scale model club in Bron",
+    "lead": "Aircraft, AFVs and cars: scale modellers and aviation enthusiasts who have met every other Saturday since 1972.",
+    "seeGalleries": "See the galleries",
+    "comeToMeeting": "Come to a meeting",
+    "ourShow": "Our show",
+    "admission": "Admission: {{prices}}.",
+    "allInfo": "All the details",
+    "latest": "Latest builds",
+    "allGalleries": "All galleries",
+    "galleries": "Galleries",
+    "practical": "Practical information",
+    "meetings": "Meetings",
+    "meetingsText": "Every other Saturday, at the club's premises: {{address}}.",
+    "club": "The club",
+    "clubText": "Founded in 1968 and based in Bron since 1972, with a permanent workshop and an airbrush station.",
+    "learnMore": "Learn more →",
+    "contact": "Contact us",
+    "contactText": "A question, or would you like to join us? Write to us or follow the club on <facebook>Facebook</facebook>.",
+    "writeToUs": "Write to the club →"
+  },
+  "club": {
+    "eyebrow": "The club",
+    "title": "About us",
+    "lead": "The Club de l'air is an association founded in Voiron (Isère) in 1968 and based in Bron since 1972. It brings together everyone with an interest in aviation in the broadest sense: historians, photographers, spotters and scale modellers.",
+    "photoAlt": "Members of the Club de l'air Lyon-Bron",
+    "activities": "What we do",
+    "meetings": "Meetings",
+    "meetingsText": "The club meets regularly at its premises in Bron, in a permanent workshop with an airbrush and other small tools.",
+    "meetingsLink": "Our meetings →",
+    "exhibitions": "Exhibitions",
+    "exhibitionsText": "Throughout the year, club members take part in many exhibitions in France and abroad (England, Hungary…).",
+    "exhibitionsLink": "Exhibitions →",
+    "show": "Our show",
+    "showText": "Every year, the club aims to hold a scale model show in Bron.",
+    "showLink": "Our show →",
+    "tableAlt": "Club members building their models around the big table of the club's premises",
+    "workshopAlt": "The club's workshop and its airbrush station",
+    "seoDescription": "Founded in 1968 and based in Bron since 1972, the Club de l'air brings together scale modellers, historians, photographers and aviation enthusiasts of the Lyon area."
+  },
+  "meetings": {
+    "eyebrow": "Meetings",
+    "title": "Every other Saturday in Bron",
+    "lead": "The club meets at its premises to build, paint and share. Newcomers are welcome: come and see us.",
+    "address": "Address",
+    "calendar": "Calendar",
+    "calendarTitle": "Calendar of the club's meetings",
+    "seoTitle": "Club meetings in Bron",
+    "seoDescription": "The Club de l'air Lyon-Bron meets every other Saturday at {{address}}: calendar and directions."
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Write to the club",
+    "lead": "A question about the club, membership or our show? Leave us a message and we will reply by email.",
+    "email": "Email address",
+    "emailPlaceholder": "you@example.com",
+    "message": "Message",
+    "send": "Send",
+    "meetUs": "Meet us",
+    "meetUsText": "The club meets every other Saturday at {{address}}.",
+    "news": "You can also follow the club's news on <facebook>Facebook</facebook>.",
+    "seoDescription": "Contact the Club de l'air Lyon-Bron, scale model club in Bron: membership, show, questions."
+  },
+  "sent": {
+    "title": "Thank you!",
+    "text": "Your message has been sent, we will get back to you soon.",
+    "back": "Back to the home page",
+    "seoTitle": "Message sent"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page does not exist or has been moved.",
+    "back": "Back to the home page",
+    "galleries": "See the galleries"
+  },
+  "show": {
+    "eyebrow": "Our show",
+    "lead": "The Club de l'air Lyon-Bron welcomes you to two days of scale models on display at the {{venue}}.",
+    "hours": "Opening hours",
+    "admission": "Admission",
+    "programme": "What's on",
+    "venue": "Venue",
+    "pastTitle": "The Bron show",
+    "pastLead": "Every year, the club holds a scale model show in Bron. The next edition will be announced here as soon as its dates are set.",
+    "pastText": "In the meantime, follow the club's news on <facebook>Facebook</facebook> or see the <exhibitions>exhibitions the club takes part in</exhibitions>.",
+    "panoramaAlt": "Overview of the tables at the Bron scale model show",
+    "posterAlt": "{{name}} poster",
+    "seoTitle": "Our scale model show in Bron",
+    "seoDescription": "Scale model show of the Club de l'air Lyon-Bron at the {{venue}}, {{town}}. {{schedule}}. {{activities}}.",
+    "seoPast": "Every year, the Club de l'air Lyon-Bron holds a scale model show in Bron."
+  },
+  "galleries": {
+    "title": "Galleries",
+    "lead": "Aircraft, AFVs and cars built by our members, sorted by scale.",
+    "seoTitle": "Scale model galleries",
+    "seoDescription": "Scale models built by members of the Club de l'air Lyon-Bron: aircraft, AFVs and cars, sorted by scale.",
+    "eyebrow": "Gallery",
+    "builds_one": "{{count}} build",
+    "builds_other": "{{count}} builds",
+    "domainSeoTitle": "{{domaine}} gallery",
+    "domainSeoDescription": "{{domaine}}: scale models built by members of the Club de l'air Lyon-Bron, sorted by scale.",
+    "scaleTitle": "{{echelle}} {{domaine}}",
+    "scaleSeoDescription": "{{echelle}} {{domaine}}: scale models built by members of the Club de l'air Lyon-Bron.",
+    "otherScales": "Other scales",
+    "scale": "Scale"
+  },
+  "article": {
+    "byline": "published {{date}}",
+    "bylineAuthor": "By {{author}} · published {{date}}",
+    "sameGallery": "In the same gallery",
+    "wholeGallery": "See the whole gallery",
+    "seoFallback": "{{echelle}} scale model of the {{titre}}, built by {{auteur}}, member of the Club de l'air Lyon-Bron."
+  },
+  "exhibitions": {
+    "title": "Exhibitions",
+    "pageTitle": "The club at exhibitions",
+    "lead": "Scale model exhibitions in France and abroad that club members take part in.",
+    "other": "Other",
+    "seoDescription": "Scale model exhibitions in France and abroad that the Club de l'air Lyon-Bron takes part in.",
+    "held": "Held",
+    "heldDate": "on {{date}}",
+    "heldPlace": "in {{lieu}}",
+    "heldBy": "by {{organisateur}}",
+    "seoFallback": "{{titre}}: scale model exhibition in {{lieu}} on {{date}}, organised by {{organisateur}}, with the Club de l'air Lyon-Bron."
+  },
+  "notice": {
+    "articleTranslated": "This article was automatically translated from French.",
+    "articleOriginal": "This article is only available in French.",
+    "showTranslated": "Show details automatically translated from French.",
+    "showOriginal": "These show details are only available in French.",
+    "pageTranslated": "This page was automatically translated from French.",
+    "pageOriginal": "This page is only available in French.",
+    "readOriginal": "Read the original in French"
+  }
+}

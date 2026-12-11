@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Link } from "gatsby"
+import { Link } from "./lang"
 import * as styles from "./section_heading.module.css"
 
 const SectionHeading: React.FC<{ title: string; link?: { to: string; label: string } }> = ({ title, link }) => (

@@ -2,6 +2,7 @@ import * as express from 'express';
 import type { GatsbyNode } from 'gatsby';
 import { createArticles } from "./nodes/articles";
 import { createExpositions } from "./nodes/expositions";
+import { sourceTranslations, translationTypes } from "./nodes/translations";
 
 export const onCreateDevServer = ({ app }) => {
    app.use("/admin", express.static("asset/admin"));
@@ -56,7 +57,10 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
             prix: Float!
         }
     `);
+    actions.createTypes(translationTypes);
 };
+
+export const sourceNodes: GatsbyNode['sourceNodes'] = sourceTranslations;
 
 export const createPages = async ({ actions, graphql }) => {
     const { createPage } = actions;

@@ -1,8 +1,16 @@
 import * as React from "react"
 import { graphql, useStaticQuery } from "gatsby"
 import defaultImage from "../../resources/images/club/membre-club.jpg"
+import type { TFunction } from "i18next"
+import { LANGS, OG_LOCALE, asLang, localizedPath } from "../i18n"
+
+// What gatsby-plugin-react-i18next puts in every page context.
+export type PageI18n = { language: string; originalPath: string }
 
 type SeoProps = {
+  // From headT: Head components are outside the plugin's provider.
+  t: TFunction
+  i18n: PageI18n
   title?: string
   description?: string
   pathname: string
@@ -15,12 +23,11 @@ type SeoProps = {
 const DESCRIPTION_LENGTH = 155
 
 export const useSiteMetadata = () =>
-  useStaticQuery<{ site: { siteMetadata: { title: string; longDescription: string; siteUrl: string } } }>(graphql`
+  useStaticQuery<{ site: { siteMetadata: { title: string; siteUrl: string } } }>(graphql`
     query SeoSiteMetadata {
       site {
         siteMetadata {
           title
-          longDescription
           siteUrl
         }
       }
@@ -49,21 +56,31 @@ export const excerpt = (markdown: string | undefined, fallback: string) => {
   return cut.slice(0, cut.lastIndexOf(" ")) + "…"
 }
 
-const Seo: React.FC<SeoProps> = ({ title, description, pathname, image, type = "website", noindex, jsonLd }) => {
+const Seo: React.FC<SeoProps> = ({ t, i18n, title, description, pathname, image, type = "website", noindex, jsonLd }) => {
   const site = useSiteMetadata()
-  const fullTitle = title ? `${title} – ${site.title}` : `${site.title} – club de maquettisme à Bron`
-  const desc = description ?? site.longDescription
+  const lang = asLang(i18n.language)
+  const fullTitle = title ? `${title} – ${site.title}` : `${site.title} – ${t("seo.titleSuffix")}`
+  const desc = description ?? t("seo.description")
   const url = absoluteUrl(site.siteUrl, pathname)
   const imageUrl = absoluteUrl(site.siteUrl, image ?? defaultImage)
 
   return (
     <>
+      <html lang={lang} />
       <title>{fullTitle}</title>
       <meta name="description" content={desc} />
       <link rel="canonical" href={url} />
       {noindex && <meta name="robots" content="noindex" />}
+      {/* Every page exists in both languages; French, unprefixed, also serves visitors with neither. */}
+      {LANGS.map((other) => (
+        <link key={other} rel="alternate" hrefLang={other} href={absoluteUrl(site.siteUrl, localizedPath(other, i18n.originalPath))} />
+      ))}
+      <link rel="alternate" hrefLang="x-default" href={absoluteUrl(site.siteUrl, i18n.originalPath)} />
       <meta property="og:site_name" content={site.title} />
-      <meta property="og:locale" content="fr_FR" />
+      <meta property="og:locale" content={OG_LOCALE[lang]} />
+      {LANGS.filter((other) => other !== lang).map((other) => (
+        <meta key={other} property="og:locale:alternate" content={OG_LOCALE[other]} />
+      ))}
       <meta property="og:type" content={type} />
       <meta property="og:title" content={title ?? site.title} />
       <meta property="og:description" content={desc} />

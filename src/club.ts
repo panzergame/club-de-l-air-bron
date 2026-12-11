@@ -1,6 +1,8 @@
 // Single source for facts shown on pages and repeated in their schema.org data, so the
 // two cannot drift apart.
 
+import { INTL_LOCALE, Lang } from "./i18n"
+
 export const FACEBOOK_URL = "https://www.facebook.com/p/Club-de-lair-Lyon-Bron-100064557737513/?locale=fr_FR"
 
 export const MEETING_PLACE = {
@@ -33,13 +35,13 @@ const placeJsonLd = (place: Place) => ({
   geo: { "@type": "GeoCoordinates", latitude: place.latitude, longitude: place.longitude },
 })
 
-export const clubJsonLd = (siteUrl: string, logoUrl: string) => ({
+export const clubJsonLd = (siteUrl: string, logoUrl: string, description: string) => ({
   "@type": "SportsClub",
   "@id": `${siteUrl}/#club`,
   name: "Club de l'air Lyon-Bron",
   url: `${siteUrl}/`,
   logo: logoUrl,
-  description: "Club de maquettisme et d'aviation de la région lyonnaise, créé en 1968 et installé à Bron depuis 1972.",
+  description,
   foundingDate: "1968",
   email: "contact@clubdelair.fr",
   ...placeJsonLd(MEETING_PLACE),
@@ -63,12 +65,20 @@ export type StrapiExposition = {
   tarifs: { nom: string; prix: number }[]
 }
 
+// The English localization of "Notre exposition", as DeepL fills it in Strapi: only the texts
+// differ, everything else is shared with the French entry.
+export type ExpositionTranslation = {
+  titre: string
+  activites: string | null
+  tarifs: { nom: string; prix: number }[] | null
+}
+
 // Days are sorted because editors may enter them in any order, and the first and last ones
 // give the show's dates and its end.
-export const toExposition = (node: StrapiExposition): Exposition => ({
-  name: node.titre,
+export const toExposition = (node: StrapiExposition, translation?: ExpositionTranslation): Exposition => ({
+  name: translation?.titre ?? node.titre,
   days: node.jours.map((jour) => ({ start: jour.debut, end: jour.fin })).sort((a, b) => a.start.localeCompare(b.start)),
-  activities: node.activites,
+  activities: translation?.activites ?? node.activites,
   venue: {
     name: node.lieu.nom,
     streetAddress: node.lieu.adresse,
@@ -77,33 +87,38 @@ export const toExposition = (node: StrapiExposition): Exposition => ({
     latitude: node.lieu.latitude,
     longitude: node.lieu.longitude,
   },
-  prices: node.tarifs.map((tarif) => ({ name: tarif.nom, price: tarif.prix })),
+  prices: (translation?.tarifs ?? node.tarifs).map((tarif) => ({ name: tarif.nom, price: tarif.prix })),
 })
 
 const PARIS = { timeZone: "Europe/Paris" } as const
 
-const formatHour = (iso: string) => {
-  const [h, m] = new Date(iso).toLocaleTimeString("fr-FR", { ...PARIS, hour: "2-digit", minute: "2-digit" }).split(":")
-  return `${Number(h)}h${m === "00" ? "" : m}`
+// e.g. "18h30" / "6:30 pm", minutes left out on the hour
+const formatHour = (iso: string, lang: Lang) => {
+  const [h, m] = new Date(iso).toLocaleTimeString("fr-FR", { ...PARIS, hour: "2-digit", minute: "2-digit" }).split(":").map(Number)
+  const minutes = String(m).padStart(2, "0")
+  if (lang === "fr") {
+    return `${h}h${m === 0 ? "" : minutes}`
+  }
+  return `${h % 12 || 12}${m === 0 ? "" : `:${minutes}`} ${h < 12 ? "am" : "pm"}`
 }
 
-const formatDay = (iso: string) =>
-  new Date(iso).toLocaleDateString("fr-FR", { ...PARIS, weekday: "long", day: "numeric", month: "long" })
+const formatDay = (iso: string, lang: Lang) =>
+  new Date(iso).toLocaleDateString(INTL_LOCALE[lang], { ...PARIS, weekday: "long", day: "numeric", month: "long" })
 
 const expositionEnd = (expo: Exposition) => new Date(expo.days[expo.days.length - 1].end)
 
 // Pages show the show only until it ends: past that, the data is last year's until someone updates it.
 export const isExpositionUpcoming = (expo: Exposition, now: Date) => now < expositionEnd(expo)
 
-const dayParts = (iso: string) => ({
-  day: new Date(iso).toLocaleDateString("fr-FR", { ...PARIS, day: "numeric" }),
-  month: new Date(iso).toLocaleDateString("fr-FR", { ...PARIS, month: "long" }),
+const dayParts = (iso: string, lang: Lang) => ({
+  day: new Date(iso).toLocaleDateString(INTL_LOCALE[lang], { ...PARIS, day: "numeric" }),
+  month: new Date(iso).toLocaleDateString(INTL_LOCALE[lang], { ...PARIS, month: "long" }),
 })
 
 // e.g. "7–8 mars", or "28 février – 1 mars" across months
-export const expositionDates = (expo: Exposition) => {
-  const first = dayParts(expo.days[0].start)
-  const last = dayParts(expo.days[expo.days.length - 1].start)
+export const expositionDates = (expo: Exposition, lang: Lang) => {
+  const first = dayParts(expo.days[0].start, lang)
+  const last = dayParts(expo.days[expo.days.length - 1].start, lang)
   if (first.day === last.day && first.month === last.month) {
     return `${first.day} ${first.month}`
   }
@@ -112,25 +127,43 @@ export const expositionDates = (expo: Exposition) => {
     : `${first.day} ${first.month} – ${last.day} ${last.month}`
 }
 
+const SCHEDULE_WORDS = {
+  fr: { from: "de", to: "à", and: " et " },
+  en: { from: "from", to: "to", and: " and " },
+}
+
 // e.g. "Samedi 7 mars de 10h à 18h30 et dimanche 8 mars de 9h à 17h"
-export const expositionSchedule = (expo: Exposition) => {
-  const text = expo.days.map((d) => `${formatDay(d.start)} de ${formatHour(d.start)} à ${formatHour(d.end)}`).join(" et ")
+// or "Saturday 7 March from 10 am to 6:30 pm and Sunday 8 March from 9 am to 5 pm"
+export const expositionSchedule = (expo: Exposition, lang: Lang) => {
+  const w = SCHEDULE_WORDS[lang]
+  const text = expo.days
+    .map((d) => `${formatDay(d.start, lang)} ${w.from} ${formatHour(d.start, lang)} ${w.to} ${formatHour(d.end, lang)}`)
+    .join(w.and)
   return text.charAt(0).toUpperCase() + text.slice(1)
 }
 
-export const expositionPriceText = (expo: Exposition) =>
-  expo.prices.map((p) => (p.price === 0 ? `gratuit pour les ${p.name.toLowerCase()}` : `${p.name} ${p.price}€`)).join(", ")
+export const expositionPriceText = (expo: Exposition, lang: Lang) =>
+  expo.prices
+    .map((p) => {
+      if (p.price === 0) {
+        return `${lang === "fr" ? "gratuit pour les" : "free for"} ${p.name.toLowerCase()}`
+      }
+      return lang === "fr" ? `${p.name} ${p.price}€` : `${p.name} €${p.price}`
+    })
+    .join(", ")
 
-export const expositionJsonLd = (expo: Exposition, siteUrl: string, imageUrl: string) => ({
+// `url` is the page's absolute address, in the language of `expo`.
+export const expositionJsonLd = (expo: Exposition, lang: Lang, siteUrl: string, url: string, imageUrl: string) => ({
   "@type": "Event",
   name: expo.name,
-  description: `${expo.activities}. ${expositionSchedule(expo)}.`,
+  description: `${expo.activities}. ${expositionSchedule(expo, lang)}.`,
+  inLanguage: lang,
   startDate: expo.days[0].start,
   endDate: expo.days[expo.days.length - 1].end,
   eventStatus: "https://schema.org/EventScheduled",
   eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
   image: [imageUrl],
-  url: `${siteUrl}/notre_exposition/`,
+  url,
   location: {
     "@type": "Place",
     name: expo.venue.name,
@@ -142,7 +175,7 @@ export const expositionJsonLd = (expo: Exposition, siteUrl: string, imageUrl: st
     price: p.price,
     priceCurrency: "EUR",
     availability: "https://schema.org/InStock",
-    url: `${siteUrl}/notre_exposition/`,
+    url,
   })),
   organizer: { "@type": "SportsClub", name: "Club de l'air Lyon-Bron", url: `${siteUrl}/` },
 })

@@ -17,7 +17,6 @@ const config: GatsbyConfig = {
   siteMetadata: {
     title: `Club de l'air Lyon-Bron`,
     description: `Club de maquettisme de la région lyonnaise`,
-    longDescription: `Club de maquettisme et d'aviation installé à Bron depuis 1972 : maquettes d'avions, de blindés et de voitures, réunions un samedi sur deux et exposition annuelle à Bron.`,
     siteUrl: `https://clubdelair.fr`
   },
   // More easily incorporate content into your pages through automatic TypeScript type generation and better GraphQL IntelliSense.
@@ -42,6 +41,34 @@ const config: GatsbyConfig = {
       options: {
         name: `images`,
         path: `${__dirname}/resources/images`,
+      }
+    },
+    {
+      resolve: "gatsby-source-filesystem",
+      options: {
+        name: `locale`,
+        path: `${__dirname}/locales`,
+      }
+    },
+    // Before the i18next plugin: plugins wrap pages in list order, and the layout must be inside
+    // its translation provider.
+    "site-layout",
+    {
+      resolve: "gatsby-plugin-react-i18next",
+      options: {
+        localeJsonSourceName: `locale`,
+        languages: [`fr`, `en`],
+        // French pages keep unprefixed URLs; a visitor whose saved choice or browser language is
+        // English is sent from them to /en/.
+        defaultLanguage: `fr`,
+        siteUrl: `https://clubdelair.fr`,
+        redirect: true,
+        i18nextOptions: {
+          // React escapes what it renders.
+          interpolation: { escapeValue: false },
+          nsSeparator: false,
+          returnNull: false,
+        },
       }
     },
     {
@@ -70,7 +97,7 @@ const config: GatsbyConfig = {
     {
       resolve: 'gatsby-plugin-sitemap',
       options: {
-        excludes: ['/message_envoye/', '/404/', '/404.html', '/dev-404-page/'],
+        excludes: ['/message_envoye/', '/en/message_envoye/', '/404/', '/404.html', '/en/404/', '/dev-404-page/', '/en/dev-404-page/'],
       }
     },
     {

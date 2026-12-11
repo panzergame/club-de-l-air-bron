@@ -1,0 +1,172 @@
+{
+  "skipToContent": "Aller au contenu",
+  "logoAlt": "Logo du Club de l'air Lyon-Bron",
+  "nav": {
+    "label": "Menu principal",
+    "home": "Accueil",
+    "club": "Le club",
+    "meetings": "Réunions",
+    "galleries": "Galeries",
+    "exhibitions": "Expositions",
+    "contact": "Contact",
+    "open": "Ouvrir le menu",
+    "close": "Fermer le menu"
+  },
+  "langSwitch": {
+    "label": "Langue",
+    "other": "English version"
+  },
+  "footer": {
+    "tagline": "Club de maquettisme et d'aviation de la région lyonnaise.",
+    "meetings": "Réunions",
+    "when": "Un samedi sur deux",
+    "follow": "Suivre le club"
+  },
+  "seo": {
+    "titleSuffix": "club de maquettisme à Bron",
+    "description": "Club de maquettisme et d'aviation installé à Bron depuis 1972 : maquettes d'avions, de blindés et de voitures, réunions un samedi sur deux et exposition annuelle à Bron.",
+    "club": "Club de maquettisme et d'aviation de la région lyonnaise, créé en 1968 et installé à Bron depuis 1972."
+  },
+  "domaines": {
+    "avion": "Avions",
+    "blinde": "Blindé",
+    "voiture": "Voiture"
+  },
+  "byAuthor": "Par {{author}}",
+  "openInMaps": "Ouvrir dans une application de cartes →",
+  "seeCalendar": "Voir le calendrier →",
+  "home": {
+    "eyebrow": "Club de maquettisme à Bron",
+    "lead": "Avions, blindés et voitures : des maquettistes et passionnés d'aviation qui se retrouvent un samedi sur deux depuis 1972.",
+    "seeGalleries": "Voir les galeries",
+    "comeToMeeting": "Venir à une réunion",
+    "ourShow": "Notre exposition",
+    "admission": "Entrée : {{prices}}.",
+    "allInfo": "Toutes les infos",
+    "latest": "Dernières réalisations",
+    "allGalleries": "Toutes les galeries",
+    "galleries": "Les galeries",
+    "practical": "Infos pratiques",
+    "meetings": "Réunions",
+    "meetingsText": "Un samedi sur deux, au local du club : {{address}}.",
+    "club": "Le club",
+    "clubText": "Créé en 1968, installé à Bron depuis 1972, avec un atelier permanent équipé d'un aérographe.",
+    "learnMore": "En savoir plus →",
+    "contact": "Nous contacter",
+    "contactText": "Une question, une envie de nous rejoindre ? Écrivez-nous ou suivez le club sur <facebook>Facebook</facebook>.",
+    "writeToUs": "Écrire au club →"
+  },
+  "club": {
+    "eyebrow": "Le club",
+    "title": "À propos",
+    "lead": "Le Club de l'air est une association créée à Voiron (Isère) en 1968 et installée à Bron depuis 1972. Il regroupe toutes les personnes qui s'intéressent à l'aviation au sens large : historiens, photographes, spotters et maquettistes.",
+    "photoAlt": "Membres du Club de l'air Lyon-Bron",
+    "activities": "Activités du club",
+    "meetings": "Réunions",
+    "meetingsText": "Le club se réunit régulièrement dans ses locaux à Bron, dans un atelier permanent avec aérographe et autres petits matériels.",
+    "meetingsLink": "Nos réunions →",
+    "exhibitions": "Expositions",
+    "exhibitionsText": "Tout au long de l'année, les membres du club participent à de nombreuses expositions en France et à l'international (Angleterre, Hongrie…).",
+    "exhibitionsLink": "Les expositions →",
+    "show": "Notre exposition",
+    "showText": "Le club a pour objectif d'organiser chaque année une exposition de maquettes à Bron.",
+    "showLink": "Notre exposition →",
+    "tableAlt": "Membres du club montant leurs maquettes autour de la grande table du local",
+    "workshopAlt": "L'atelier du club et son poste de peinture à l'aérographe",
+    "seoDescription": "Le Club de l'air, créé en 1968 et installé à Bron depuis 1972, réunit maquettistes, historiens, photographes et passionnés d'aviation de la région lyonnaise."
+  },
+  "meetings": {
+    "eyebrow": "Réunions",
+    "title": "Un samedi sur deux à Bron",
+    "lead": "Le club se retrouve dans son local pour monter, peindre et échanger. Les nouveaux venus sont les bienvenus : passez nous voir.",
+    "address": "Adresse",
+    "calendar": "Calendrier",
+    "calendarTitle": "Calendrier des réunions du club",
+    "seoTitle": "Réunions du club à Bron",
+    "seoDescription": "Le Club de l'air Lyon-Bron se réunit un samedi sur deux au {{address}} : calendrier et plan d'accès."
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Écrire au club",
+    "lead": "Une question sur le club, une adhésion ou notre exposition ? Laissez-nous un message, nous vous répondrons par email.",
+    "email": "Adresse email",
+    "emailPlaceholder": "vous@exemple.fr",
+    "message": "Message",
+    "send": "Envoyer",
+    "meetUs": "Nous rencontrer",
+    "meetUsText": "Le club se réunit un samedi sur deux au {{address}}.",
+    "news": "Retrouvez aussi les nouvelles du club sur <facebook>Facebook</facebook>.",
+    "seoDescription": "Contactez le Club de l'air Lyon-Bron, club de maquettisme à Bron : adhésion, exposition, questions."
+  },
+  "sent": {
+    "title": "Merci !",
+    "text": "Votre message a bien été envoyé, nous vous répondrons rapidement.",
+    "back": "Retour à l'accueil",
+    "seoTitle": "Message envoyé"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "Cette page n'existe pas ou a été déplacée.",
+    "back": "Retour à l'accueil",
+    "galleries": "Voir les galeries"
+  },
+  "show": {
+    "eyebrow": "Notre exposition",
+    "lead": "Le Club de l'air Lyon-Bron vous accueille pour deux jours d'exposition de maquettes à l'{{venue}}.",
+    "hours": "Horaires",
+    "admission": "Entrée",
+    "programme": "Au programme",
+    "venue": "Lieu",
+    "pastTitle": "L'exposition de Bron",
+    "pastLead": "Chaque année, le club organise une exposition de maquettes à Bron. La prochaine édition sera annoncée ici dès que ses dates seront fixées.",
+    "pastText": "En attendant, suivez les nouvelles du club sur <facebook>Facebook</facebook> ou retrouvez les <exhibitions>expositions auxquelles participe le club</exhibitions>.",
+    "panoramaAlt": "Vue d'ensemble des tables de l'exposition de maquettes de Bron",
+    "posterAlt": "Affiche de l'exposition {{name}}",
+    "seoTitle": "Notre exposition de maquettes à Bron",
+    "seoDescription": "Exposition de maquettes du Club de l'air Lyon-Bron à l'{{venue}}, {{town}}. {{schedule}}. {{activities}}.",
+    "seoPast": "Chaque année, le Club de l'air Lyon-Bron organise une exposition de maquettes à Bron."
+  },
+  "galleries": {
+    "title": "Galeries",
+    "lead": "Avions, blindés et voitures réalisés par les membres, classés par échelle.",
+    "seoTitle": "Galeries de maquettes",
+    "seoDescription": "Les maquettes des membres du Club de l'air Lyon-Bron : avions, blindés et voitures, classés par échelle.",
+    "eyebrow": "Galerie",
+    "builds_one": "{{count}} montage",
+    "builds_other": "{{count}} montages",
+    "domainSeoTitle": "Galerie {{domaine}}",
+    "domainSeoDescription": "{{domaine}} : les maquettes réalisées par les membres du Club de l'air Lyon-Bron, classées par échelle.",
+    "scaleTitle": "{{domaine}} au {{echelle}}",
+    "scaleSeoDescription": "{{domaine}} au {{echelle}} : les maquettes réalisées par les membres du Club de l'air Lyon-Bron.",
+    "otherScales": "Autres échelles",
+    "scale": "Échelle"
+  },
+  "article": {
+    "byline": "publié le {{date}}",
+    "bylineAuthor": "Par {{author}} · publié le {{date}}",
+    "sameGallery": "Dans la même galerie",
+    "wholeGallery": "Voir toute la galerie",
+    "seoFallback": "Maquette {{of}} {{titre}} au {{echelle}}, réalisée par {{auteur}}, membre du Club de l'air Lyon-Bron."
+  },
+  "exhibitions": {
+    "title": "Expositions",
+    "pageTitle": "Le club en exposition",
+    "lead": "Les expositions de maquettes en France et à l'étranger auxquelles participent les membres du club.",
+    "other": "Autres",
+    "seoDescription": "Les expositions de maquettes en France et à l'étranger auxquelles participe le Club de l'air Lyon-Bron.",
+    "held": "Organisée",
+    "heldDate": "le {{date}}",
+    "heldPlace": "à {{lieu}}",
+    "heldBy": "par {{organisateur}}",
+    "seoFallback": "{{titre}} : exposition de maquettes à {{lieu}} le {{date}}, organisée par {{organisateur}}, avec le Club de l'air Lyon-Bron."
+  },
+  "notice": {
+    "articleTranslated": "Cet article a été traduit automatiquement.",
+    "articleOriginal": "Cet article n'existe qu'en français.",
+    "showTranslated": "Informations traduites automatiquement.",
+    "showOriginal": "Ces informations n'existent qu'en français.",
+    "pageTranslated": "Cette page a été traduite automatiquement.",
+    "pageOriginal": "Cette page n'existe qu'en français.",
+    "readOriginal": "Lire l'original en français"
+  }
+}
