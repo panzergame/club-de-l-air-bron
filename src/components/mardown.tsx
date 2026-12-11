@@ -3,7 +3,7 @@ import MarkdownReact from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import remarkBreaks from 'remark-breaks'
 import Gallery from '@browniebroke/gatsby-image-gallery'
-import {visit} from "unist-util-visit"
+import { visit } from "unist-util-visit"
 import * as styles from './mardown.module.css'
 
 type MardownProps = {
@@ -13,9 +13,9 @@ type MardownProps = {
 function make_images_group(tree) {
   function visitor(node) {
     let new_children = []
-    
+
     let images = []
-    
+
     function create_gallery() {
       if (images.length === 0) {
         return
@@ -30,7 +30,7 @@ function make_images_group(tree) {
       new_children.push(gallery_node)
       images = []
     }
-    
+
     let last_node_is_image = false
     for (const child of node.children) {
       if (child.tagName == 'img') {
@@ -49,7 +49,7 @@ function make_images_group(tree) {
     create_gallery()
     node.children = new_children
   }
-  
+
   visit(tree, node => node.tagName === 'p', visitor)
 }
 
@@ -69,15 +69,15 @@ const Mardown: React.FC<MardownProps> = (props) => {
       remarkPlugins={[remarkBreaks, remarkGfm]}
       rehypePlugins={[() => make_images_group]}
       components={{
-        gallery: ({node, ...props}) => {
+        gallery: ({ node, ...props }) => {
           const images = node.__images.map(image => find_image_by_src(image.properties.src))
           return (
-              <Gallery images={images} gutter="6px" colWidth={50} mdColWidth={100 / 3} imgClass={styles.thumb}/>
+            <Gallery images={images} gutter="6px" colWidth={50} imgClass={styles.thumb} />
           )
         }
       }}
     >
-    {props.content.data.childMarkdownRemark.rawMarkdownBody}
+      {props.content.data.childMarkdownRemark.rawMarkdownBody}
     </MarkdownReact>
   )
 }
