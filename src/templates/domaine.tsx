@@ -13,7 +13,7 @@ type DomaineContext = {
   breadcrumb: Crumb[]
 }
 
-const maquettes = (count: number) => `${count} maquette${count > 1 ? "s" : ""}`
+const subtitle = (count: number) => `${count} montage${count > 1 ? "s" : ""}`
 
 const Page: React.FC<PageProps<object, DomaineContext>> = ({ pageContext }) => {
   const { domaine, echelles, breadcrumb } = pageContext
@@ -27,7 +27,7 @@ const Page: React.FC<PageProps<object, DomaineContext>> = ({ pageContext }) => {
           <ContentCard
             key={echelle.tag}
             title={echelle.title}
-            subtitle={maquettes(echelle.count)}
+            subtitle={subtitle(echelle.count)}
             url={`/galeries/${domaine.slug}/${echelle.tag}/`}
             image={echelle.image}
             ratio="1 / 1"
