@@ -99,6 +99,12 @@ const config: GatsbyConfig = {
         // No disallow: /message_envoye/ carries noindex, which crawlers only see if allowed to fetch it.
         policy: [{ userAgent: '*', allow: '/' }],
       }
+    },
+    {
+      resolve: 'gatsby-plugin-manifest',
+      options: {
+        "icon": "resources/images/favicon.png"
+      }
     }
    ]
 };
