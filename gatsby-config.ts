@@ -32,13 +32,6 @@ const config: GatsbyConfig = {
     {
       resolve: "gatsby-source-filesystem",
       options: {
-        name: `articles`,
-        path: `${__dirname}/resources/articles`,
-      }
-    },
-    {
-      resolve: "gatsby-source-filesystem",
-      options: {
         name: `images`,
         path: `${__dirname}/resources/images`,
       }
