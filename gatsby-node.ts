@@ -34,11 +34,7 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
             jours: [STRAPI__COMPONENT_EXPOSITION_JOUR!]! @link(from: "jours___NODE")
             lieu: STRAPI__COMPONENT_EXPOSITION_LIEU! @link(from: "lieu___NODE")
             tarifs: [STRAPI__COMPONENT_EXPOSITION_TARIF!]! @link(from: "tarifs___NODE")
-            affiche: STRAPI_NOTRE_EXPOSITIONAffiche!
-        }
-        type STRAPI_NOTRE_EXPOSITIONAffiche {
-            alternativeText: String
-            localFile: File @link(from: "localFile___NODE")
+            affiche: STRAPI__MEDIA! @link(from: "affiche___NODE")
         }
         type STRAPI__COMPONENT_EXPOSITION_JOUR implements Node {
             debut: Date! @dateformat
