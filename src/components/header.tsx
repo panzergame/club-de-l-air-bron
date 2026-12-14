@@ -70,7 +70,6 @@ const Header: React.FC<{ pathname: string }> = ({ pathname }) => {
               src="../../resources/images/logo-club-clair.png"
               alt={t("logoAlt")}
               className={styles.logo}
-              height={48}
               loading="eager"
               placeholder="none"
               layout="constrained"
