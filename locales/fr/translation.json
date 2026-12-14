@@ -112,7 +112,7 @@
   },
   "show": {
     "eyebrow": "Notre exposition",
-    "lead": "Le Club de l'air Lyon-Bron vous accueille pour deux jours d'exposition de maquettes à l'{{venue}}.",
+    "lead": "Le Club de l'air Lyon-Bron vous accueille pour deux jours d'exposition de maquettes à {{venue}}.",
     "hours": "Horaires",
     "admission": "Entrée",
     "programme": "Au programme",
@@ -123,7 +123,7 @@
     "panoramaAlt": "Vue d'ensemble des tables de l'exposition de maquettes de Bron",
     "posterAlt": "Affiche de l'exposition {{name}}",
     "seoTitle": "Notre exposition de maquettes à Bron",
-    "seoDescription": "Exposition de maquettes du Club de l'air Lyon-Bron à l'{{venue}}, {{town}}. {{schedule}}. {{activities}}.",
+    "seoDescription": "Exposition de maquettes du Club de l'air Lyon-Bron à {{venue}}, {{town}}. {{schedule}}. {{activities}}.",
     "seoPast": "Chaque année, le Club de l'air Lyon-Bron organise une exposition de maquettes à Bron."
   },
   "galleries": {

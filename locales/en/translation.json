@@ -112,7 +112,7 @@
   },
   "show": {
     "eyebrow": "Our show",
-    "lead": "The Club de l'air Lyon-Bron welcomes you to two days of scale models on display at the {{venue}}.",
+    "lead": "The Club de l'air Lyon-Bron welcomes you to two days of scale models on display at {{venue}}.",
     "hours": "Opening hours",
     "admission": "Admission",
     "programme": "What's on",
@@ -123,7 +123,7 @@
     "panoramaAlt": "Overview of the tables at the Bron scale model show",
     "posterAlt": "{{name}} poster",
     "seoTitle": "Our scale model show in Bron",
-    "seoDescription": "Scale model show of the Club de l'air Lyon-Bron at the {{venue}}, {{town}}. {{schedule}}. {{activities}}.",
+    "seoDescription": "Scale model show of the Club de l'air Lyon-Bron at {{venue}}, {{town}}. {{schedule}}. {{activities}}.",
     "seoPast": "Every year, the Club de l'air Lyon-Bron holds a scale model show in Bron."
   },
   "galleries": {
