@@ -90,7 +90,7 @@ const config: GatsbyConfig = {
     {
       resolve: 'gatsby-plugin-sitemap',
       options: {
-        excludes: ['/message_envoye/', '/en/message_envoye/', '/404/', '/404.html', '/en/404/', '/dev-404-page/', '/en/dev-404-page/'],
+        excludes: ['/message_envoye/', '/en/message_envoye/', '/404/', '/404.html', '/en/404/', '/en/404.html', '/dev-404-page/', '/en/dev-404-page/'],
       }
     },
     {
