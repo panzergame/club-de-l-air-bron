@@ -51,11 +51,12 @@ const config: GatsbyConfig = {
       options: {
         localeJsonSourceName: `locale`,
         languages: [`fr`, `en`],
-        // French pages keep unprefixed URLs; a visitor whose saved choice or browser language is
-        // English is sent from them to /en/.
+        // French pages keep unprefixed URLs.
         defaultLanguage: `fr`,
         siteUrl: `https://clubdelair.fr`,
-        redirect: true,
+        // Each URL serves one language: crawlers often render with an English browser locale, and
+        // would be sent away from the French pages.
+        redirect: false,
         i18nextOptions: {
           // React escapes what it renders.
           interpolation: { escapeValue: false },

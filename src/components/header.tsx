@@ -90,7 +90,6 @@ const Header: React.FC<{ pathname: string }> = ({ pathname }) => {
                 {expo.name}
               </Link>
             )}
-            {/* A Link with `language` also saves the choice, which unprefixed pages then redirect to. */}
             <span className={styles.langSwitch} role="group" aria-label={t("langSwitch.label")}>
               {LANGS.map((code) => (
                 <Link
