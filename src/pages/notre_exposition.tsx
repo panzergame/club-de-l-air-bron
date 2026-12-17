@@ -33,7 +33,7 @@ const Upcoming: React.FC<{ expo: Exposition; poster: Poster; translated: boolean
   return (
     <>
       <PageTitle eyebrow={t("show.eyebrow")} title={expo.name} lead={t("show.lead", { venue: expo.venue.name })} />
-      {lang === "en" && <TranslationNotice notice={translated ? "translated" : "original"} subject="show" path={PATH} />}
+      {lang === "en" && !translated && <TranslationNotice notice="original" subject="show" path={PATH} />}
       <Row className="g-5">
         <Col md={5} lg={4}>
           {poster && <GatsbyImage image={poster.image} alt={poster.alt ?? t("show.posterAlt", { name: expo.name })} className="rounded shadow-sm" />}

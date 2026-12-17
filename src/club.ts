@@ -65,7 +65,7 @@ export type StrapiExposition = {
   tarifs: { nom: string; prix: number }[]
 }
 
-// The English localization of "Notre exposition", as DeepL fills it in Strapi: only the texts
+// The English localization of "Notre exposition", as entered in Strapi: only the texts
 // differ, everything else is shared with the French entry.
 export type ExpositionTranslation = {
   titre: string
@@ -73,12 +73,20 @@ export type ExpositionTranslation = {
   tarifs: { nom: string; prix: number }[] | null
 }
 
+// A price added in French only would otherwise be missing from the English page.
+const hasAllPrices = (node: StrapiExposition, translation?: ExpositionTranslation) =>
+  (translation?.tarifs?.length ?? 0) >= node.tarifs.length
+
+// False as soon as one text falls back to French in toExposition.
+export const isFullyTranslated = (node: StrapiExposition, translation?: ExpositionTranslation) =>
+  Boolean(translation?.titre && translation.activites) && hasAllPrices(node, translation)
+
 // Days are sorted because editors may enter them in any order, and the first and last ones
 // give the show's dates and its end.
 export const toExposition = (node: StrapiExposition, translation?: ExpositionTranslation): Exposition => ({
-  name: translation?.titre ?? node.titre,
+  name: translation?.titre || node.titre,
   days: node.jours.map((jour) => ({ start: jour.debut, end: jour.fin })).sort((a, b) => a.start.localeCompare(b.start)),
-  activities: translation?.activites ?? node.activites,
+  activities: translation?.activites || node.activites,
   venue: {
     name: node.lieu.nom,
     streetAddress: node.lieu.adresse,
@@ -87,7 +95,7 @@ export const toExposition = (node: StrapiExposition, translation?: ExpositionTra
     latitude: node.lieu.latitude,
     longitude: node.lieu.longitude,
   },
-  prices: (translation?.tarifs ?? node.tarifs).map((tarif) => ({ name: tarif.nom, price: tarif.prix })),
+  prices: ((hasAllPrices(node, translation) && translation?.tarifs) || node.tarifs).map((tarif) => ({ name: tarif.nom, price: tarif.prix })),
 })
 
 const PARIS = { timeZone: "Europe/Paris" } as const

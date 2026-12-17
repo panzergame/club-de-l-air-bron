@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { graphql, useStaticQuery } from "gatsby"
 import { getImage, IGatsbyImageData, ImageDataLike } from "gatsby-plugin-image"
-import { Exposition, ExpositionTranslation, StrapiExposition, isExpositionUpcoming, toExposition } from "../club"
+import { Exposition, ExpositionTranslation, StrapiExposition, isExpositionUpcoming, isFullyTranslated, toExposition } from "../club"
 import type { Lang } from "../i18n"
 
 type ExpositionQuery = {
@@ -21,7 +21,7 @@ type ExpositionData = {
   upcomingAtBuild: boolean
   // Same, then corrected with the visitor's clock once the page is running.
   upcoming: boolean
-  // On English pages: whether the texts are DeepL's translation or the French original.
+  // On English pages: false when at least one text is missing in English and shown in French.
   translated: boolean
 }
 
@@ -88,5 +88,5 @@ export const useExposition = (lang: Lang): ExpositionData => {
     setUpcoming(expo !== null && isExpositionUpcoming(expo, new Date()))
   }, [])
 
-  return { expo, poster, upcomingAtBuild, upcoming, translated: translation !== undefined }
+  return { expo, poster, upcomingAtBuild, upcoming, translated: node !== null && isFullyTranslated(node, translation) }
 }
